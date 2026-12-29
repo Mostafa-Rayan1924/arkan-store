@@ -2,18 +2,18 @@ import type { StoreSettings } from '@/types'
 
 /**
  * Defaults for the demo build.
- * whatsappNumber and the branch address come from the client's own Instagram
- * profile and posts; the number still needs the client's confirmation.
+ * whatsappNumber is the number the client confirmed for orders (his own line,
+ * written locally as 01156581025). The branch address comes from his Instagram posts.
  */
 export const seedSettings: StoreSettings = {
   storeName: 'أركان',
   tagline: 'Natural, Organic, Pure',
   logoUrl: '/logo.jpg',
   description: 'منتجات طبيعية وعضوية للعناية بالشعر والبشرة والجسم.',
-  whatsappNumber: '01132643533',
+  whatsappNumber: '201156581025',
   instagramUrl: 'https://www.instagram.com/arkannature1',
   whatsappChannelUrl: 'https://whatsapp.com/channel/0029Vb8omZ6A2pLKvPll8L2d',
-  contactPhone: '01132643533',
+  contactPhone: '01156581025',
   contactEmail: '',
   address: '٥٠ شارع مستشفى الهرم، متفرع من شارع الهرم وفيصل، أمام نادي الكوم الأخضر',
   announcement: 'توصيل مجاني للطلبات فوق ٦٠٠ جنيه — اطلب الآن عبر واتساب',

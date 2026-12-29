@@ -60,7 +60,7 @@ export function SettingsAdminPage() {
 
         <section className="space-y-3 rounded-[1.5rem] border border-cream-200 bg-white p-4">
           <h2 className="text-sm font-semibold text-ink-800">التواصل</h2>
-          <Field label="رقم واتساب" hint="مثال: 01132643533 أو 201132643533">
+          <Field label="رقم واتساب" hint="مثال: 01156581025 أو 201156581025">
             <Input value={draft.whatsappNumber} onChange={(event) => setDraft({ ...draft, whatsappNumber: event.target.value })} dir="ltr" />
           </Field>
           <Field label="رقم التواصل">

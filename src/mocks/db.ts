@@ -7,7 +7,7 @@ import { seedOrders } from './data/orders'
 import { seedSettings } from './data/settings'
 import { bundleOriginalTotal, findVariant } from '@/features/bundles/lib'
 
-const STORAGE_KEY = 'arkan-mock-db-v2'
+const STORAGE_KEY = 'arkan-mock-db-v3'
 
 export interface MockDb {
   products: Product[]
