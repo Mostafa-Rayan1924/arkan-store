@@ -40,7 +40,7 @@ export function buildOrderMessage({ storeName, customer, lines, totals }: Whatsa
   rows.push('*الملخص*')
   rows.push(`إجمالي المنتجات: ${formatPrice(totals.itemsSubtotal)}`)
   if (totals.productDiscount > 0) rows.push(`خصم المنتجات: -${formatPrice(totals.productDiscount)}`)
-  if (totals.bundleSavings > 0) rows.push(`توفير الباقات: -${formatPrice(totals.bundleSavings)}`)
+  if (totals.bundleSavings > 0) rows.push(`توفير الباقات: ${formatPrice(totals.bundleSavings)}`)
   rows.push(`التوصيل: ${totals.deliveryFee === 0 ? 'مجاني' : formatPrice(totals.deliveryFee)}`)
   if (totals.deliveryDiscount > 0) rows.push(`خصم التوصيل: -${formatPrice(totals.deliveryDiscount)}`)
   rows.push(`*الإجمالي النهائي: ${formatPrice(totals.total)}*`)

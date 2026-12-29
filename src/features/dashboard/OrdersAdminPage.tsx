@@ -117,7 +117,7 @@ export function OrdersAdminPage() {
                 <div className="flex justify-between text-green-700"><dt>خصم المنتجات</dt><dd className="num">-{formatPrice(selected.totals.productDiscount)}</dd></div>
               ) : null}
               {selected.totals.bundleSavings > 0 ? (
-                <div className="flex justify-between text-green-700"><dt>توفير الباقات</dt><dd className="num">-{formatPrice(selected.totals.bundleSavings)}</dd></div>
+                <div className="flex justify-between text-green-700"><dt>توفير الباقات</dt><dd className="num">{formatPrice(selected.totals.bundleSavings)}</dd></div>
               ) : null}
               <div className="flex justify-between"><dt className="text-charcoal-500">التوصيل</dt><dd className="num">{selected.totals.deliveryFee === 0 ? 'مجاني' : formatPrice(selected.totals.deliveryFee)}</dd></div>
               <div className="flex justify-between border-t border-cream-200 pt-2 text-sm font-bold text-ink-800"><dt>الإجمالي</dt><dd className="num">{formatPrice(selected.totals.total)}</dd></div>

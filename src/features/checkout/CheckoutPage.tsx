@@ -197,8 +197,8 @@ export function CheckoutPage() {
             ) : null}
             {totals.bundleSavings > 0 ? (
               <div className="flex justify-between text-green-700">
-                <dt>توفير الباقات</dt>
-                <dd className="num">-{formatPrice(totals.bundleSavings)}</dd>
+                <dt>وفّرتي في الباقات</dt>
+                <dd className="num">{formatPrice(totals.bundleSavings)}</dd>
               </div>
             ) : null}
             <div className="flex justify-between text-charcoal-500">

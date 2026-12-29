@@ -43,6 +43,7 @@ export const seedOffers: Offer[] = [
     endDate: '2027-06-30T23:59:59.000Z',
     isActive: true,
     priority: 3,
+    minOrderTotal: 600,
     createdAt: '2026-12-01T00:00:00.000Z',
     updatedAt: '2026-12-01T00:00:00.000Z',
   },

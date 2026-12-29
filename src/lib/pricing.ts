@@ -86,11 +86,11 @@ export function calculateCart(
     itemsCount += item.quantity
 
     if (item.kind === 'product') {
+      // compareAtPrice is a reference price, not a second discount: it is only reported as savings.
       const compare = item.snapshot.compareAtPrice ?? 0
-      const compareSaving = Math.max(0, compare - item.snapshot.price)
+      const savings = Math.max(0, compare - item.snapshot.price) * item.quantity
       const offerSaving = bestOffer(active, item.snapshot.price, [item.productId], 'product')
-      const perUnit = Math.max(compareSaving, offerSaving)
-      const discount = perUnit * item.quantity
+      const discount = offerSaving * item.quantity
       productDiscount += discount
       lines.push({
         itemId: item.id,
@@ -99,15 +99,15 @@ export function calculateCart(
         listTotal,
         discount,
         total: listTotal - discount,
-        note: offerSaving > compareSaving ? 'عرض ساري' : undefined,
+        savings,
+        note: offerSaving > 0 ? 'عرض ساري' : undefined,
       })
     } else {
       const original = item.snapshot.originalTotalPrice
-      const bundleSaving = Math.max(0, original - item.snapshot.price)
+      const savings = Math.max(0, original - item.snapshot.price) * item.quantity
       const offerSaving = bestOffer(active, item.snapshot.price, [item.bundleId], 'bundle')
-      const perUnit = Math.max(bundleSaving, offerSaving)
-      const discount = perUnit * item.quantity
-      bundleSavings += discount
+      const discount = offerSaving * item.quantity
+      bundleSavings += savings
       lines.push({
         itemId: item.id,
         name: itemLabel(item),
@@ -115,14 +115,17 @@ export function calculateCart(
         listTotal,
         discount,
         total: listTotal - discount,
+        savings,
         note: 'سعر الباقة',
       })
     }
   }
 
-  const itemsTotal = itemsSubtotal - productDiscount - bundleSavings
+  const itemsTotal = itemsSubtotal - productDiscount
 
-  const orderOffers = active.filter((offer) => offer.appliesTo === 'order')
+  const orderOffers = active.filter(
+    (offer) => offer.appliesTo === 'order' && itemsTotal >= (offer.minOrderTotal ?? 0),
+  )
   const orderDiscount = orderOffers
     .filter((offer) => offer.discountType === 'percent' || offer.discountType === 'amount')
     .reduce((max, offer) => Math.max(max, offerAmount(itemsTotal, offer)), 0)

@@ -134,6 +134,8 @@ export interface Offer {
   isActive: boolean;
   /** Higher wins when two offers could touch the same item. */
   priority: number;
+  /** Order-level offers only apply once the items total reaches this value. */
+  minOrderTotal?: number;
   createdAt: ISODate;
   updatedAt: ISODate;
 }
@@ -329,8 +331,13 @@ export interface CartPricingLine {
   itemId: ID;
   name: string;
   quantity: number;
+  /** Price actually charged for the line (unit price × quantity). */
   listTotal: number;
+  /** Real reduction applied on top of the price (offers only). */
   discount: number;
+  /** Amount paid for the line after discounts. */
   total: number;
+  /** Informational saving versus the compare-at price or buying separately. Never subtracted again. */
+  savings: number;
   note?: string;
 }
