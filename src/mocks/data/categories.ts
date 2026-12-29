@@ -1,0 +1,66 @@
+import type { Category } from '@/types'
+
+const now = '2026-12-20T09:00:00.000Z'
+
+export const seedCategories: Category[] = [
+  {
+    id: 'cat-oils',
+    name: 'زيوت طبيعية',
+    slug: 'natural-oils',
+    description: 'زيوت نباتية نقية معصورة بعناية، للشعر والبشرة والجسم.',
+    order: 1,
+    isVisible: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'cat-blends',
+    name: 'خلطات طبيعية',
+    slug: 'natural-blends',
+    description: 'خلطات مركبة من الزيوت والأعشاب بوصفات أركان.',
+    order: 2,
+    isVisible: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'cat-hair',
+    name: 'العناية بالشعر',
+    slug: 'hair-care',
+    description: 'شامبو وبلسم وحمام كريم وسيروم للعناية اليومية بالشعر.',
+    order: 3,
+    isVisible: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'cat-skin',
+    name: 'العناية بالبشرة',
+    slug: 'skin-care',
+    description: 'مرطبات وجل وماسكات وتونر للبشرة.',
+    order: 4,
+    isVisible: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'cat-body',
+    name: 'العناية بالجسم',
+    slug: 'body-care',
+    description: 'بادي لوشن ومقشرات وصابون طبيعي.',
+    order: 5,
+    isVisible: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+  {
+    id: 'cat-bath',
+    name: 'الحمام المغربي',
+    slug: 'moroccan-bath',
+    description: 'مستلزمات الحمام المغربي الكامل: صابون بلدي، كيس، وليفة.',
+    order: 6,
+    isVisible: true,
+    createdAt: now,
+    updatedAt: now,
+  },
+]
