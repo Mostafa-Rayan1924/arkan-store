@@ -162,20 +162,34 @@ export function HomePage() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto w-full max-w-lg lg:max-w-none"
           >
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 rounded-2xl border border-line bg-surface px-3 py-2 shadow-soft">
+                <Star className="h-4 w-4 fill-gold-500 text-gold-500" />
+                <div className="leading-tight">
+                  <p className="num text-xs font-extrabold text-fg">{ratingAverage} / 5</p>
+                  <p className="num text-[0.6rem] text-fg-muted">{reviewTotal}+ تقييم</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 rounded-2xl border border-line bg-surface px-3 py-2 shadow-soft">
+                <BadgeCheck className="h-4 w-4 text-green-600" />
+                <p className="text-[0.66rem] font-semibold text-fg">منتجات أصلية من أركان</p>
+              </div>
+            </div>
+
             <div className="grid grid-cols-2 gap-3">
               {[heroProduct, secondProduct].filter(Boolean).map((product, index) => (
                 <div
                   key={product!.id}
                   className={cn(
                     'group overflow-hidden rounded-[1.6rem] border border-line bg-surface p-2 shadow-soft transition-transform hover:-translate-y-1',
-                    index === 1 ? 'mt-8' : '',
+                    index === 1 ? 'mt-5' : '',
                   )}
                 >
                   <div className="relative overflow-hidden rounded-[1.2rem] bg-cream dark:bg-surface-2">
                     <img
                       src={product!.images[0]}
                       alt={product!.name}
-                      className="h-40 w-full object-contain object-center sm:h-48 lg:h-56"
+                      className="h-36 w-full object-contain object-center sm:h-44 lg:h-48"
                     />
                     {index === 0 ? (
                       <span className="absolute right-2 top-2 rounded-full bg-charcoal/90 px-2.5 py-1 text-[0.6rem] font-bold text-cream">
@@ -191,18 +205,6 @@ export function HomePage() {
               ))}
             </div>
 
-            <div className="absolute -top-4 left-0 flex items-center gap-2 rounded-2xl border border-line bg-surface px-3 py-2 shadow-lift lg:-left-5">
-              <Star className="h-4 w-4 fill-gold-500 text-gold-500" />
-              <div className="leading-tight">
-                <p className="num text-xs font-extrabold text-fg">{ratingAverage} / 5</p>
-                <p className="num text-[0.6rem] text-fg-muted">{reviewTotal}+ تقييم</p>
-              </div>
-            </div>
-
-            <div className="absolute -bottom-3 right-2 hidden items-center gap-2 rounded-2xl border border-line bg-surface px-3 py-2 shadow-lift sm:flex">
-              <BadgeCheck className="h-4 w-4 text-green-600" />
-              <p className="text-[0.66rem] font-semibold text-fg">منتجات أصلية من أركان</p>
-            </div>
           </motion.div>
         </div>
       </section>
