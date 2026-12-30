@@ -74,7 +74,7 @@ export function ProductCard({
         <button
           onClick={quickAdd}
           aria-label={`إضافة ${product.name} للسلة`}
-          className="absolute bottom-3 left-3 grid h-10 w-10 place-items-center rounded-full bg-charcoal text-cream shadow-lift transition-all hover:scale-105 hover:bg-green-700"
+          className="absolute bottom-3 left-3 grid h-10 w-10 place-items-center rounded-full bg-charcoal/95 text-cream shadow-lift ring-2 ring-white/40 backdrop-blur-sm transition-all hover:scale-105 hover:bg-green-700 dark:ring-charcoal/40"
         >
           <Plus className="h-4 w-4" />
         </button>

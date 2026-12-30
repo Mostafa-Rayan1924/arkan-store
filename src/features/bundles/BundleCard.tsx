@@ -6,16 +6,15 @@ import { Badge } from '@/components/ui/Badge'
 import { formatPrice } from '@/lib/format'
 import { bundleContents, bundleOriginalTotal } from './lib'
 
-const BUNDLE_FALLBACK_PHOTOS = [
-  '/products/instagram/DhVW5xlPhDP.jpg',
-  '/products/instagram/DhakTQ5tDuB.jpg',
-  '/products/instagram/DhVW_kohnoi.jpg',
-  '/products/instagram/DhaPqM2vDDk.jpg',
-]
+const BUNDLE_FALLBACK_PHOTOS: Record<string, string> = {
+  'bnd-anootha': '/products/instagram/DhaPqM2vDDk.jpg',
+  'bnd-hair': '/products/instagram/DhVW_kohnoi.jpg',
+  'bnd-bath': '/products/instagram/DhakTQ5tDuB.jpg',
+  'bnd-body': '/products/instagram/DhaPqM2vDDk.jpg',
+}
 
 function fallbackPhoto(id: string) {
-  const total = Array.from(id).reduce((sum, char) => sum + char.charCodeAt(0), 0)
-  return BUNDLE_FALLBACK_PHOTOS[total % BUNDLE_FALLBACK_PHOTOS.length]
+  return BUNDLE_FALLBACK_PHOTOS[id] ?? '/products/instagram/DhaPqM2vDDk.jpg'
 }
 
 export function BundleCard({ bundle, products }: { bundle: Bundle; products: Product[] }) {
