@@ -89,7 +89,7 @@ export function BundleDetailsPage() {
       </nav>
 
       <div className="grid gap-8 md:grid-cols-2">
-        <ProductImage src={bundle.image} alt={bundle.name} className="aspect-[4/3] w-full rounded-[2rem] border border-line" />
+        <ProductImage src={bundle.image || contents.find((entry) => entry.product.images[0])?.product.images[0] || '/products/instagram/DhVW5xlPhDP.jpg'} alt={bundle.name} className="aspect-[4/3] w-full rounded-[2rem] border border-line" />
 
         <div className="space-y-5">
           <div className="space-y-2">
