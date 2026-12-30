@@ -27,8 +27,12 @@ export function ImageUploader({ images, onChange, max = 5, label = 'صور ال�
     setError(null)
     try {
       const next: string[] = []
-      for (const file of list) next.push(await imageStorage.put(file))
-      onChange([...images, ...next].slice(0, max))
+      for (const file of list) {
+        const stored = await imageStorage.put(file)
+        // الصورة نفسها ما تتكررش لو رجعت في حدث تاني
+        if (!images.includes(stored) && !next.includes(stored)) next.push(stored)
+      }
+      if (next.length > 0) onChange([...images, ...next].slice(0, max))
     } catch (err) {
       setError(err instanceof Error ? err.message : 'حصل خطأ في الصورة')
     } finally {
