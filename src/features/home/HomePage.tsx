@@ -68,9 +68,9 @@ export function HomePage() {
       'cat-skin': '/products/instagram/DhaPninBpIF.jpg',
       'cat-hair': '/products/instagram/DhVW_kohnoi.jpg',
       'cat-body': '/products/instagram/DhaPqM2vDDk.jpg',
-      'cat-bath': '/products/instagram/DhakTQ5tDuB.jpg',
+      'cat-bath': '/products/instagram/DhSZhwtPxtn.jpg',
       'cat-oils': '/products/instagram/DhaPqM2vDDk.jpg',
-      'cat-blends': '/products/instagram/DhakTQ5tDuB.jpg',
+      'cat-blends': '/products/instagram/DhSZhwtPxtn.jpg',
     }
     return (
       all.find((product) => product.categoryId === categoryId && product.images[0])?.images[0] ??
