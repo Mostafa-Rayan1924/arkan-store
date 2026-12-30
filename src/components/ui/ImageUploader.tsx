@@ -134,7 +134,7 @@ export function ImageUploader({ images, onChange, max = 5, label = 'صور ال�
         type="file"
         accept="image/jpeg,image/png,image/webp"
         multiple
-        className="hidden"
+        className="sr-only"
         onChange={(event) => {
           if (event.target.files?.length) void addFiles(event.target.files)
           event.target.value = ''
