@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
+import { ImageUploader } from '@/components/ui/ImageUploader'
 import { useBundles, useDeleteBundle, useProducts, useSaveBundle } from '@/hooks/queries'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Button } from '@/components/ui/Button'
@@ -29,7 +30,7 @@ export function BundlesAdminPage() {
   const [editing, setEditing] = useState<Bundle | null>(null)
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
-  const [image, setImage] = useState('')
+  const [images, setImages] = useState<string[]>([])
   const [bundlePrice, setBundlePrice] = useState(0)
   const [items, setItems] = useState<DraftItem[]>([])
   const [deliveryMode, setDeliveryMode] = useState<DeliveryDiscountMode>('none')
@@ -43,7 +44,7 @@ export function BundlesAdminPage() {
     setEditing(bundle)
     setName(bundle.name)
     setDescription(bundle.description)
-    setImage(bundle.image ?? '')
+    setImages(bundle.images?.length ? bundle.images : bundle.image ? [bundle.image] : [])
     setBundlePrice(bundle.bundlePrice)
     setItems(
       bundle.items.map((item) => ({
@@ -75,7 +76,8 @@ export function BundlesAdminPage() {
       name: name.trim(),
       slug: name.trim().replace(/\s+/g, '-'),
       description,
-      image: image.trim() || undefined,
+      image: images[0],
+      images,
       items: items.map((item, index) => ({
         id: `bit-${index}-${Date.now()}`,
         productId: item.productId,
@@ -107,7 +109,7 @@ export function BundlesAdminPage() {
             setEditing(null)
             setName('')
             setDescription('')
-            setImage('')
+            setImages([])
             setBundlePrice(0)
             setItems([])
             setDeliveryMode('none')
@@ -194,9 +196,9 @@ export function BundlesAdminPage() {
             <Field label="اسم الباقة" required>
               <Input value={name} onChange={(event) => setName(event.target.value)} />
             </Field>
-            <Field label="صورة الباقة" hint="رابط صورة">
-              <Input value={image} onChange={(event) => setImage(event.target.value)} dir="ltr" />
-            </Field>
+            <div className="sm:col-span-2">
+              <ImageUploader images={images} onChange={setImages} max={5} label="صور الباقة (حتى ٥ صور)" />
+            </div>
           </div>
           <Field label="الوصف">
             <Textarea value={description} onChange={(event) => setDescription(event.target.value)} />

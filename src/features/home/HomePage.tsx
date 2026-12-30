@@ -281,7 +281,7 @@ export function HomePage() {
                   category={category}
                   index={index}
                   count={all.filter((product) => product.categoryId === category.id).length}
-                  image={categoryImage(category.id)}
+                  image={category.images?.[0] ?? categoryImage(category.id)}
                 />
               ))}
           </div>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
+import { ImageUploader } from '@/components/ui/ImageUploader'
 import { SlugHint } from '@/components/ui/SlugHint'
 import {
   useCategories,
@@ -65,7 +66,7 @@ export function ProductEditorPage() {
   const [description, setDescription] = useState('')
   const [shortDescription, setShortDescription] = useState('')
   const [categoryId, setCategoryId] = useState('')
-  const [images, setImages] = useState('')
+  const [images, setImages] = useState<string[]>([])
   const [tags, setTags] = useState('')
   const [isActive, setIsActive] = useState(true)
   const [isFeatured, setIsFeatured] = useState(false)
@@ -80,7 +81,7 @@ export function ProductEditorPage() {
     setDescription(editing.description)
     setShortDescription(editing.shortDescription ?? '')
     setCategoryId(editing.categoryId)
-    setImages(editing.images.join('\n'))
+    setImages(editing.images)
     setTags(editing.tags.join('، '))
     setIsActive(editing.isActive)
     setIsFeatured(editing.isFeatured)
@@ -171,10 +172,7 @@ export function ProductEditorPage() {
       slug: (slug.trim() || name.trim()).replace(/\s+/g, '-'),
       description,
       shortDescription: shortDescription.trim() || undefined,
-      images: images
-        .split('\n')
-        .map((line) => line.trim())
-        .filter(Boolean),
+      images,
       categoryId,
       isActive,
       isFeatured,
@@ -247,9 +245,7 @@ export function ProductEditorPage() {
           <Field label="الوصف الكامل">
             <Textarea value={description} onChange={(event) => setDescription(event.target.value)} rows={5} />
           </Field>
-          <Field label="روابط الصور" hint="رابط في كل سطر — استخدمي صور العميل الأصلية">
-            <Textarea value={images} onChange={(event) => setImages(event.target.value)} rows={3} dir="ltr" />
-          </Field>
+          <ImageUploader images={images} onChange={setImages} max={5} label="صور المنتج (حتى ٥ صور)" />
           <div className="flex flex-wrap gap-3">
             <label className="flex items-center gap-2 text-sm text-fg-muted">
               <input type="checkbox" checked={isActive} onChange={(event) => setIsActive(event.target.checked)} />
@@ -266,7 +262,7 @@ export function ProductEditorPage() {
           <div className="rounded-[1.5rem] border border-line bg-surface p-4">
             <h2 className="mb-2 text-sm font-semibold text-fg">معاينة الصورة</h2>
             <ProductImage
-              src={images.split('\n')[0]?.trim()}
+              src={images[0]}
               alt={name || 'معاينة'}
               className="aspect-square w-full rounded-2xl"
             />

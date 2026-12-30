@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
+import { ImageUploader } from '@/components/ui/ImageUploader'
 import { SlugHint } from '@/components/ui/SlugHint'
 import { useCategories, useCreateCategory, useDeleteCategory, useUpdateCategory } from '@/hooks/queries'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
@@ -9,7 +10,7 @@ import { Modal } from '@/components/ui/Modal'
 import { Field, Input, Textarea } from '@/components/ui/Field'
 import type { Category } from '@/types'
 
-const empty = { name: '', slug: '', description: '', order: 0, isVisible: true }
+const empty = { name: '', slug: '', description: '', order: 0, isVisible: true, images: [] as string[] }
 
 export function CategoriesAdminPage() {
   const { data: categories = [] } = useCategories()
@@ -29,6 +30,7 @@ export function CategoriesAdminPage() {
       description: category.description ?? '',
       order: category.order,
       isVisible: category.isVisible,
+      images: category.images?.length ? category.images : category.image ? [category.image] : [],
     })
     setOpen(true)
   }
@@ -44,6 +46,8 @@ export function CategoriesAdminPage() {
       description: draft.description,
       order: Number(draft.order) || 0,
       isVisible: draft.isVisible,
+      images: draft.images,
+      image: draft.images[0],
     }
     if (editing) {
       await updateCategory.mutateAsync({ id: editing.id, patch: payload })
@@ -146,6 +150,12 @@ export function CategoriesAdminPage() {
           <Field label="اسم القسم" required>
             <Input value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} />
           </Field>
+          <ImageUploader
+            images={draft.images}
+            onChange={(images) => setDraft({ ...draft, images })}
+            max={5}
+            label="صور القسم (حتى ٥ صور)"
+          />
           <div className="space-y-1">
             <Field label="الرابط" hint="اختياري">
               <Input value={draft.slug} onChange={(event) => setDraft({ ...draft, slug: event.target.value })} dir="ltr" />

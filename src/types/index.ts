@@ -19,6 +19,7 @@ export interface Category {
   updatedAt: ISODate;
   need?: Need;
   image?: string;
+  images?: string[];
 }
 
 /** A value inside an option group, e.g. «150 مل» or «أصلي». */
@@ -123,6 +124,7 @@ export interface Bundle {
   slug: string;
   description: string;
   image?: string;
+  images?: string[];
   items: BundleItem[];
   /** Sum of the selected variants at their own prices. Recomputed from live prices. */
   originalTotalPrice: number;
