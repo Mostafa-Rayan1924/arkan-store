@@ -8,7 +8,7 @@ import { bundleContents, bundleOriginalTotal } from './lib'
 
 const BUNDLE_FALLBACK_PHOTOS = [
   '/products/instagram/DhVW5xlPhDP.jpg',
-  '/products/instagram/DgPi5HmgMxg.jpg',
+  '/products/instagram/DhakTQ5tDuB.jpg',
   '/products/instagram/DhVW_kohnoi.jpg',
   '/products/instagram/DhaPqM2vDDk.jpg',
 ]
