@@ -9,8 +9,8 @@ const variants: Record<Variant, string> = {
   primary: 'bg-green-600 text-white hover:bg-green-700 shadow-[0_10px_24px_-14px_rgba(53,96,79,0.9)]',
   gold: 'bg-gold-600 text-white hover:bg-gold-700 shadow-[0_10px_24px_-14px_rgba(150,112,47,0.9)]',
   dark: 'bg-charcoal text-cream hover:bg-ink-800',
-  outline: 'border border-charcoal/20 bg-white text-ink-800 hover:border-green-600 hover:text-green-700',
-  ghost: 'text-charcoal hover:bg-cream-200',
+  outline: 'border border-line bg-surface text-fg hover:border-green-600 hover:text-green-700',
+  ghost: 'text-fg hover:bg-surface-2',
   danger: 'bg-danger text-white hover:bg-[#98291f]',
 }
 

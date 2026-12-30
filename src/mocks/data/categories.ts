@@ -5,6 +5,7 @@ const now = '2026-12-20T09:00:00.000Z'
 export const seedCategories: Category[] = [
   {
     id: 'cat-oils',
+    need: 'body',
     name: 'زيوت طبيعية',
     slug: 'natural-oils',
     description: 'زيوت نباتية نقية معصورة بعناية، للشعر والبشرة والجسم.',
@@ -15,6 +16,7 @@ export const seedCategories: Category[] = [
   },
   {
     id: 'cat-blends',
+    need: 'hair',
     name: 'خلطات طبيعية',
     slug: 'natural-blends',
     description: 'خلطات مركبة من الزيوت والأعشاب بوصفات أركان.',
@@ -25,6 +27,7 @@ export const seedCategories: Category[] = [
   },
   {
     id: 'cat-hair',
+    need: 'hair',
     name: 'العناية بالشعر',
     slug: 'hair-care',
     description: 'شامبو وبلسم وحمام كريم وسيروم للعناية اليومية بالشعر.',
@@ -35,6 +38,7 @@ export const seedCategories: Category[] = [
   },
   {
     id: 'cat-skin',
+    need: 'skin',
     name: 'العناية بالبشرة',
     slug: 'skin-care',
     description: 'مرطبات وجل وماسكات وتونر للبشرة.',
@@ -45,6 +49,7 @@ export const seedCategories: Category[] = [
   },
   {
     id: 'cat-body',
+    need: 'body',
     name: 'العناية بالجسم',
     slug: 'body-care',
     description: 'بادي لوشن ومقشرات وصابون طبيعي.',
@@ -55,6 +60,7 @@ export const seedCategories: Category[] = [
   },
   {
     id: 'cat-bath',
+    need: 'bath',
     name: 'الحمام المغربي',
     slug: 'moroccan-bath',
     description: 'مستلزمات الحمام المغربي الكامل: صابون بلدي، كيس، وليفة.',

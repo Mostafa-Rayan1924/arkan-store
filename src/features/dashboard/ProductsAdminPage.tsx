@@ -29,8 +29,8 @@ export function ProductsAdminPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink-800">المنتجات</h1>
-          <p className="text-xs text-charcoal-400">{products.length} منتج (بيانات تجريبية)</p>
+          <h1 className="text-xl font-bold text-fg">المنتجات</h1>
+          <p className="text-xs text-fg-soft">{products.length} منتج (بيانات تجريبية)</p>
         </div>
         <Link to="/dashboard/products/new">
           <Button className="gap-2">
@@ -41,18 +41,18 @@ export function ProductsAdminPage() {
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-400" />
+          <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-soft" />
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="ابحث بالاسم..."
-            className="h-11 w-full rounded-2xl border border-charcoal/15 bg-white pr-10 pl-4 text-sm outline-none focus:border-green-600"
+            className="h-11 w-full rounded-2xl border border-line bg-surface pr-10 pl-4 text-sm outline-none focus:border-green-600"
           />
         </div>
         <select
           value={categoryId}
           onChange={(event) => setCategoryId(event.target.value)}
-          className="h-11 rounded-2xl border border-charcoal/15 bg-white px-4 text-sm outline-none focus:border-green-600"
+          className="h-11 rounded-2xl border border-line bg-surface px-4 text-sm outline-none focus:border-green-600"
         >
           <option value="">كل الأقسام</option>
           {categories.map((category) => (
@@ -63,9 +63,9 @@ export function ProductsAdminPage() {
         </select>
       </div>
 
-      <div className="overflow-x-auto rounded-[1.5rem] border border-cream-200 bg-white">
+      <div className="overflow-x-auto rounded-[1.5rem] border border-line bg-surface">
         <table className="w-full min-w-[820px] text-right text-xs">
-          <thead className="bg-cream/60 text-charcoal-500">
+          <thead className="bg-surface-2/70 text-fg-muted">
             <tr>
               <th className="p-3 font-medium">المنتج</th>
               <th className="p-3 font-medium">القسم</th>
@@ -76,38 +76,38 @@ export function ProductsAdminPage() {
               <th className="p-3 font-medium">إجراءات</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-cream-200">
+          <tbody className="divide-y divide-line">
             {isLoading ? (
               <tr>
-                <td colSpan={7} className="p-6 text-center text-charcoal-400">جاري التحميل...</td>
+                <td colSpan={7} className="p-6 text-center text-fg-soft">جاري التحميل...</td>
               </tr>
             ) : products.length === 0 ? (
               <tr>
-                <td colSpan={7} className="p-6 text-center text-charcoal-400">مفيش منتجات مطابقة</td>
+                <td colSpan={7} className="p-6 text-center text-fg-soft">مفيش منتجات مطابقة</td>
               </tr>
             ) : (
               products.map((product) => {
                 const range = priceRange(product)
                 return (
-                  <tr key={product.id} className="hover:bg-cream/30">
+                  <tr key={product.id} className="hover:bg-surface-2/40">
                     <td className="p-3">
                       <div className="flex items-center gap-2">
                         <ProductImage src={product.images[0]} alt={product.name} className="h-10 w-10 rounded-xl" />
                         <div>
-                          <p className="font-semibold text-ink-800">{product.name}</p>
-                          <p className="text-[0.65rem] text-charcoal-400">{product.slug}</p>
+                          <p className="font-semibold text-fg">{product.name}</p>
+                          <p className="text-[0.65rem] text-fg-soft">{product.slug}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="p-3 text-charcoal-500">{categoryName(product.categoryId)}</td>
-                    <td className="num p-3 text-charcoal-600">
+                    <td className="p-3 text-fg-muted">{categoryName(product.categoryId)}</td>
+                    <td className="num p-3 text-fg-muted">
                       {isPriceOnRequest(product)
                         ? 'عند التأكيد'
                         : range.min === range.max
                           ? formatPrice(range.min)
                           : `${formatPrice(range.min)} - ${formatPrice(range.max)}`}
                     </td>
-                    <td className="p-3 text-charcoal-500">
+                    <td className="p-3 text-fg-muted">
                       {product.optionGroups.length > 0
                         ? product.optionGroups.map((group) => group.name).join(' / ')
                         : 'بدون'}
@@ -135,7 +135,7 @@ export function ProductsAdminPage() {
                           }}
                           className={cn(
                             'rounded-full p-1.5 transition-colors',
-                            product.isActive ? 'text-green-700 hover:bg-green-100' : 'text-charcoal-400 hover:bg-cream-200',
+                            product.isActive ? 'text-green-700 hover:bg-green-100' : 'text-fg-soft hover:bg-surface-2',
                           )}
                         >
                           <Pencil className="h-3.5 w-3.5" />
@@ -147,12 +147,12 @@ export function ProductsAdminPage() {
                           }
                           className={cn(
                             'rounded-full p-1.5 transition-colors',
-                            product.isFeatured ? 'text-gold-600 hover:bg-gold-100' : 'text-charcoal-400 hover:bg-cream-200',
+                            product.isFeatured ? 'text-gold-600 hover:bg-gold-100' : 'text-fg-soft hover:bg-surface-2',
                           )}
                         >
                           <Star className="h-3.5 w-3.5" />
                         </button>
-                        <Link to={`/dashboard/products/${product.id}`} className="rounded-full p-1.5 text-charcoal-400 hover:bg-cream-200">
+                        <Link to={`/dashboard/products/${product.id}`} className="rounded-full p-1.5 text-fg-soft hover:bg-surface-2">
                           <span className="text-[0.65rem]">تعديل</span>
                         </Link>
                         <button
@@ -162,7 +162,7 @@ export function ProductsAdminPage() {
                               deleteProduct.mutate(product.id, { onSuccess: () => toast.success('تم الحذف') })
                             }
                           }}
-                          className="rounded-full p-1.5 text-charcoal-400 transition-colors hover:bg-danger-soft hover:text-danger"
+                          className="rounded-full p-1.5 text-fg-soft transition-colors hover:bg-danger-soft hover:text-danger"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -175,7 +175,7 @@ export function ProductsAdminPage() {
           </tbody>
         </table>
       </div>
-      <p className="text-[0.65rem] text-charcoal-400">
+      <p className="text-[0.65rem] text-fg-soft">
         المنتجات المعلَّمة «من إنستجرام» أسعارها وأسماؤها مأخوذة من منشورات العميل. الباقي بيانات تجريبية للعرض فقط.
       </p>
     </div>

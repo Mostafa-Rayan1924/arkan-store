@@ -15,8 +15,8 @@ export function AboutPage() {
       <div className="grid items-center gap-10 md:grid-cols-2">
         <div className="space-y-4">
           <SectionHeading eyebrow="عن العلامة" title={settings?.home.aboutTitle ?? 'عن أركان'} />
-          <p className="text-sm leading-8 text-charcoal-500">{settings?.home.aboutBody}</p>
-          <ul className="space-y-2 text-sm text-charcoal-500">
+          <p className="text-sm leading-8 text-fg-muted">{settings?.home.aboutBody}</p>
+          <ul className="space-y-2 text-sm text-fg-muted">
             <li>• زيوت نباتية وخلطات طبيعية.</li>
             <li>• منتجات عناية بالشعر والبشرة والجسم.</li>
             <li>• مستلزمات الحمام المغربي.</li>
@@ -48,9 +48,9 @@ export function ContactPage() {
         description="أسرع طريقة للتواصل هي واتساب. تقدر كذلك تتابعينا على إنستجرام وقناة واتساب."
       />
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-[1.5rem] border border-cream-200 bg-white p-5">
-          <h2 className="text-base font-semibold text-ink-800">بيانات التواصل</h2>
-          <ul className="mt-3 space-y-3 text-sm text-charcoal-500">
+        <div className="rounded-[1.5rem] border border-line bg-surface p-5">
+          <h2 className="text-base font-semibold text-fg">بيانات التواصل</h2>
+          <ul className="mt-3 space-y-3 text-sm text-fg-muted">
             {settings?.contactPhone ? (
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-green-600" /> <span className="num">{settings.contactPhone}</span>
@@ -75,9 +75,9 @@ export function ContactPage() {
             </p>
           )}
         </div>
-        <div className="rounded-[1.5rem] border border-cream-200 bg-white p-5">
-          <h2 className="text-base font-semibold text-ink-800">تابعينا</h2>
-          <ul className="mt-3 space-y-3 text-sm text-charcoal-500">
+        <div className="rounded-[1.5rem] border border-line bg-surface p-5">
+          <h2 className="text-base font-semibold text-fg">تابعينا</h2>
+          <ul className="mt-3 space-y-3 text-sm text-fg-muted">
             {settings?.instagramUrl ? (
               <li>
                 <a href={settings.instagramUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-green-700">
@@ -93,7 +93,7 @@ export function ContactPage() {
               </li>
             ) : null}
           </ul>
-          <p className="mt-4 text-xs leading-6 text-charcoal-400">
+          <p className="mt-4 text-xs leading-6 text-fg-soft">
             مواعيد الرد: يوميًا من ١٠ صباحًا حتى ١٠ مساءً (تقديري، يُحدَّث من لوحة التحكم).
           </p>
         </div>
@@ -107,8 +107,8 @@ export function NotFoundPage() {
   return (
     <div className="container-page py-20 text-center">
       <p className="font-display text-6xl font-bold text-green-600">٤٠٤</p>
-      <h1 className="mt-3 text-2xl font-bold text-ink-800">الصفحة غير موجودة</h1>
-      <p className="mt-2 text-sm text-charcoal-500">يمكن الرابط اتغير أو الصفحة اتشالت.</p>
+      <h1 className="mt-3 text-2xl font-bold text-fg">الصفحة غير موجودة</h1>
+      <p className="mt-2 text-sm text-fg-muted">يمكن الرابط اتغير أو الصفحة اتشالت.</p>
       <Link to="/" className="mt-6 inline-block">
         <Button>الرجوع للرئيسية</Button>
       </Link>

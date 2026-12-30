@@ -1,6 +1,16 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
+  --color-bg: var(--app-bg);
+  --color-surface: var(--app-surface);
+  --color-surface-2: var(--app-surface-2);
+  --color-line: var(--app-line);
+  --color-fg: var(--app-fg);
+  --color-fg-muted: var(--app-fg-muted);
+  --color-fg-soft: var(--app-fg-soft);
+
   --color-ink-900: #171D24;
   --color-ink-800: #1D242B;
   --color-ink-700: #232A33;
@@ -48,6 +58,23 @@
 @layer base {
   :root {
     color-scheme: light;
+    --app-bg: #FAF9F4;
+    --app-surface: #FFFFFF;
+    --app-surface-2: #F3EDDD;
+    --app-line: #E8DFC9;
+    --app-fg: #232A33;
+    --app-fg-muted: #5A6672;
+    --app-fg-soft: #8A949E;
+  }
+  .dark {
+    color-scheme: dark;
+    --app-bg: #12181D;
+    --app-surface: #1A2229;
+    --app-surface-2: #222C34;
+    --app-line: #2C3841;
+    --app-fg: #EEF1EC;
+    --app-fg-muted: #A9B5B0;
+    --app-fg-soft: #7E8B86;
   }
   html {
     -webkit-text-size-adjust: 100%;
@@ -55,14 +82,14 @@
   }
   body {
     font-family: var(--font-body);
-    background-color: var(--color-offwhite);
-    color: var(--color-ink-700);
+    background-color: var(--app-bg);
+    color: var(--app-fg);
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4, h5 {
     font-family: var(--font-display);
-    color: var(--color-ink-800);
+    color: var(--app-fg);
     font-weight: 700;
     line-height: 1.35;
   }
@@ -102,10 +129,10 @@
     font-feature-settings: "tnum";
   }
   .surface {
-    background: #fff;
+    background: var(--app-surface);
     border-radius: var(--radius-organic);
     box-shadow: var(--shadow-card);
-    border: 1px solid var(--color-cream-200);
+    border: 1px solid var(--app-line);
   }
   .leaf-divider {
     height: 1px;

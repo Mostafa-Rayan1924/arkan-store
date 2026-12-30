@@ -52,8 +52,8 @@ export function ProductsPage() {
     <div className="container-page py-10">
       <header className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-700">المتجر</p>
-        <h1 className="text-2xl font-bold text-ink-800 sm:text-3xl">{category ? category.name : 'كل المنتجات'}</h1>
-        <p className="max-w-2xl text-sm leading-7 text-charcoal-500">
+        <h1 className="text-2xl font-bold text-fg sm:text-3xl">{category ? category.name : 'كل المنتجات'}</h1>
+        <p className="max-w-2xl text-sm leading-7 text-fg-muted">
           {category?.description ?? 'اختاري من منتجات أركان الطبيعية، وحددي الحجم أو النوع المناسب قبل الإضافة للسلة.'}
         </p>
       </header>
@@ -61,7 +61,7 @@ export function ProductsPage() {
       <div className="mt-6 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-400" />
+            <Search className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-soft" />
             <input
               value={search}
               onChange={(event) => {
@@ -69,16 +69,16 @@ export function ProductsPage() {
                 update('q', event.target.value)
               }}
               placeholder="ابحثي باسم المنتج..."
-              className="h-12 w-full rounded-full border border-charcoal/15 bg-white pr-11 pl-4 text-sm outline-none transition-colors focus:border-green-600"
+              className="h-12 w-full rounded-full border border-line bg-surface pr-11 pl-4 text-sm outline-none transition-colors focus:border-green-600"
             />
           </div>
           <div className="flex items-center gap-2">
             <div className="relative">
-              <SlidersHorizontal className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-400" />
+              <SlidersHorizontal className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-soft" />
               <select
                 value={sort}
                 onChange={(event) => update('sort', event.target.value)}
-                className="h-12 appearance-none rounded-full border border-charcoal/15 bg-white pr-10 pl-4 text-sm outline-none focus:border-green-600"
+                className="h-12 appearance-none rounded-full border border-line bg-surface pr-10 pl-4 text-sm outline-none focus:border-green-600"
               >
                 {sortOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -90,7 +90,7 @@ export function ProductsPage() {
             <select
               value={availability}
               onChange={(event) => update('availability', event.target.value)}
-              className="h-12 appearance-none rounded-full border border-charcoal/15 bg-white px-4 text-sm outline-none focus:border-green-600"
+              className="h-12 appearance-none rounded-full border border-line bg-surface px-4 text-sm outline-none focus:border-green-600"
             >
               <option value="all">الكل</option>
               <option value="in-stock">المتوفر</option>
@@ -106,7 +106,7 @@ export function ProductsPage() {
               'shrink-0 rounded-full border px-4 py-2 text-xs font-medium transition-colors',
               !categorySlug
                 ? 'border-green-600 bg-green-600 text-white'
-                : 'border-charcoal/15 bg-white text-charcoal-500 hover:border-green-600',
+                : 'border-line bg-surface text-fg-muted hover:border-green-600',
             )}
           >
             كل الأقسام
@@ -121,7 +121,7 @@ export function ProductsPage() {
                   'shrink-0 rounded-full border px-4 py-2 text-xs font-medium transition-colors',
                   categorySlug === item.slug
                     ? 'border-green-600 bg-green-600 text-white'
-                    : 'border-charcoal/15 bg-white text-charcoal-500 hover:border-green-600',
+                    : 'border-line bg-surface text-fg-muted hover:border-green-600',
                 )}
               >
                 {item.name}
@@ -130,7 +130,7 @@ export function ProductsPage() {
         </div>
       </div>
 
-      <p className="mt-5 text-xs text-charcoal-400">{formatNumber(products.length)} منتج</p>
+      <p className="mt-5 text-xs text-fg-soft">{formatNumber(products.length)} منتج</p>
 
       {isLoading ? (
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

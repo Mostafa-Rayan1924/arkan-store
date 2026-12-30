@@ -81,8 +81,8 @@ export function OffersAdminPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink-800">العروض</h1>
-          <p className="text-xs text-charcoal-400">{offers.length} عرض — يُحسب العرض في السلة حسب التاريخ والأولوية.</p>
+          <h1 className="text-xl font-bold text-fg">العروض</h1>
+          <p className="text-xs text-fg-soft">{offers.length} عرض — يُحسب العرض في السلة حسب التاريخ والأولوية.</p>
         </div>
         <Button
           className="gap-2"
@@ -100,17 +100,17 @@ export function OffersAdminPage() {
         {offers.map((offer) => {
           const active = isOfferActive(offer)
           return (
-            <article key={offer.id} className="rounded-[1.5rem] border border-cream-200 bg-white p-4">
+            <article key={offer.id} className="rounded-[1.5rem] border border-line bg-surface p-4">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-semibold text-ink-800">{offer.name}</h2>
-                  <p className="text-[0.68rem] text-charcoal-400">
+                  <h2 className="text-sm font-semibold text-fg">{offer.name}</h2>
+                  <p className="text-[0.68rem] text-fg-soft">
                     {formatDate(offer.startDate)} — {formatDate(offer.endDate)}
                   </p>
                 </div>
                 <Badge tone={active ? 'green' : 'muted'}>{active ? 'ساري' : 'غير ساري'}</Badge>
               </div>
-              <p className="mt-2 text-xs text-charcoal-500">
+              <p className="mt-2 text-xs text-fg-muted">
                 {offer.discountType === 'percent'
                   ? `خصم ${offer.discountValue}%`
                   : offer.discountType === 'amount'
@@ -136,7 +136,7 @@ export function OffersAdminPage() {
                       deleteOffer.mutate(offer.id, { onSuccess: () => toast.success('تم الحذف') })
                     }
                   }}
-                  className="ml-auto rounded-full p-1.5 text-charcoal-400 hover:bg-danger-soft hover:text-danger"
+                  className="ml-auto rounded-full p-1.5 text-fg-soft hover:bg-danger-soft hover:text-danger"
                   aria-label="حذف"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -206,9 +206,9 @@ export function OffersAdminPage() {
           </div>
           {draft.appliesTo === 'product' ? (
             <Field label="المنتجات المستهدفة" hint="اتركيها فاضية لتطبيق العرض على كل منتجات النوع">
-              <div className="max-h-40 space-y-1 overflow-y-auto rounded-2xl border border-cream-200 p-2">
+              <div className="max-h-40 space-y-1 overflow-y-auto rounded-2xl border border-line p-2">
                 {products.map((product) => (
-                  <label key={product.id} className="flex items-center gap-2 text-xs text-charcoal-600">
+                  <label key={product.id} className="flex items-center gap-2 text-xs text-fg-muted">
                     <input
                       type="checkbox"
                       checked={draft.targetIds.includes(product.id)}
@@ -235,7 +235,7 @@ export function OffersAdminPage() {
               <Input type="date" value={draft.endDate} onChange={(event) => setDraft({ ...draft, endDate: event.target.value })} />
             </Field>
           </div>
-          <label className="flex items-center gap-2 text-sm text-charcoal-600">
+          <label className="flex items-center gap-2 text-sm text-fg-muted">
             <input type="checkbox" checked={draft.isActive} onChange={(event) => setDraft({ ...draft, isActive: event.target.checked })} />
             العرض مفعّل
           </label>

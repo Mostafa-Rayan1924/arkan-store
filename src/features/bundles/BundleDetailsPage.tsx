@@ -80,38 +80,38 @@ export function BundleDetailsPage() {
 
   return (
     <div className="container-page py-8">
-      <nav className="mb-6 flex items-center gap-1 text-xs text-charcoal-400">
+      <nav className="mb-6 flex items-center gap-1 text-xs text-fg-soft">
         <Link to="/" className="hover:text-green-700">الرئيسية</Link>
         <ChevronLeft className="h-3 w-3" />
         <Link to="/bundles" className="hover:text-green-700">الباقات</Link>
         <ChevronLeft className="h-3 w-3" />
-        <span className="text-charcoal-500">{bundle.name}</span>
+        <span className="text-fg-muted">{bundle.name}</span>
       </nav>
 
       <div className="grid gap-8 md:grid-cols-2">
-        <ProductImage src={bundle.image} alt={bundle.name} className="aspect-[4/3] w-full rounded-[2rem] border border-cream-200" />
+        <ProductImage src={bundle.image} alt={bundle.name} className="aspect-[4/3] w-full rounded-[2rem] border border-line" />
 
         <div className="space-y-5">
           <div className="space-y-2">
             <Badge tone="gold">
               <Gift className="h-3 w-3" /> باقة
             </Badge>
-            <h1 className="text-2xl font-bold leading-9 text-ink-800 sm:text-3xl">{bundle.name}</h1>
-            <p className="text-sm leading-7 text-charcoal-500">{bundle.description}</p>
+            <h1 className="text-2xl font-bold leading-9 text-fg sm:text-3xl">{bundle.name}</h1>
+            <p className="text-sm leading-7 text-fg-muted">{bundle.description}</p>
           </div>
 
           <div className="flex flex-wrap items-baseline gap-3">
-            <span className="num text-2xl font-bold text-ink-800">{formatPrice(bundle.bundlePrice)}</span>
+            <span className="num text-2xl font-bold text-fg">{formatPrice(bundle.bundlePrice)}</span>
             {original > bundle.bundlePrice ? (
               <>
-                <span className="num text-base text-charcoal-400 line-through">{formatPrice(original)}</span>
+                <span className="num text-base text-fg-soft line-through">{formatPrice(original)}</span>
                 <Badge tone="green">توفير {formatPrice(saving)}</Badge>
               </>
             ) : null}
           </div>
 
-          <div className="rounded-2xl border border-cream-200 bg-white p-4">
-            <p className="mb-3 text-sm font-semibold text-ink-800">محتوى الباقة</p>
+          <div className="rounded-2xl border border-line bg-surface p-4">
+            <p className="mb-3 text-sm font-semibold text-fg">محتوى الباقة</p>
             <ul className="space-y-3">
               {contents.map((entry) => (
                 <li key={entry.item.id} className="flex items-center gap-3">
@@ -121,8 +121,8 @@ export function BundleDetailsPage() {
                     className="h-14 w-14 rounded-xl"
                   />
                   <div className="flex-1 text-xs">
-                    <p className="font-semibold text-ink-800">{entry.product.name}</p>
-                    <p className="text-charcoal-400">
+                    <p className="font-semibold text-fg">{entry.product.name}</p>
+                    <p className="text-fg-soft">
                       {entry.variant.selectedOptions
                         .map((selected) => {
                           const group = entry.product.optionGroups.find((item) => item.id === selected.groupId)
@@ -133,7 +133,7 @@ export function BundleDetailsPage() {
                       {entry.item.quantity > 1 ? ` × ${entry.item.quantity}` : ''}
                     </p>
                   </div>
-                  <span className="num text-xs text-charcoal-500">{formatPrice(entry.unitPrice)}</span>
+                  <span className="num text-xs text-fg-muted">{formatPrice(entry.unitPrice)}</span>
                 </li>
               ))}
             </ul>
@@ -148,7 +148,7 @@ export function BundleDetailsPage() {
             </p>
           ) : null}
 
-          <p className="text-xs text-charcoal-400">
+          <p className="text-xs text-fg-soft">
             الباقة متاحة من {formatDate(bundle.startDate)} إلى {formatDate(bundle.endDate)}
           </p>
 

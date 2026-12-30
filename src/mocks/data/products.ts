@@ -119,6 +119,11 @@ function buildProduct(input: ProductInput): Product {
     sourceUrl: input.sourceUrl,
     sourceDate: input.sourceDate,
     order: input.order ?? 0,
+    needs: [],
+    rating: 0,
+    reviewCount: 0,
+    reviews: [],
+    isBestSeller: false,
   }
 }
 

@@ -54,23 +54,23 @@ export function Drawer({
             exit={{ x: side === 'left' ? '-100%' : '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 260 }}
             className={cn(
-              'relative flex h-full w-full flex-col bg-offwhite shadow-lift',
+              'relative flex h-full w-full flex-col bg-bg shadow-lift',
               width,
               side === 'left' ? 'mr-auto' : 'ml-auto',
             )}
           >
-            <header className="flex items-center justify-between border-b border-cream-200 px-5 py-4">
-              <h2 className="text-lg font-semibold text-ink-800">{title}</h2>
+            <header className="flex items-center justify-between border-b border-line px-5 py-4">
+              <h2 className="text-lg font-semibold text-fg">{title}</h2>
               <button
                 onClick={onClose}
                 aria-label="إغلاق"
-                className="rounded-full p-2 text-charcoal transition-colors hover:bg-cream-200"
+                className="rounded-full p-2 text-fg transition-colors hover:bg-surface-2"
               >
                 <X className="h-5 w-5" />
               </button>
             </header>
             <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
-            {footer ? <div className="border-t border-cream-200 bg-white px-5 py-4">{footer}</div> : null}
+            {footer ? <div className="border-t border-line bg-surface px-5 py-4">{footer}</div> : null}
           </motion.aside>
         </motion.div>
       ) : null}

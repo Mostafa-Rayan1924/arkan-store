@@ -107,7 +107,7 @@ export function ProductDetailsPage() {
 
   return (
     <div className="container-page py-8">
-      <nav className="mb-6 flex flex-wrap items-center gap-1 text-xs text-charcoal-400">
+      <nav className="mb-6 flex flex-wrap items-center gap-1 text-xs text-fg-soft">
         <Link to="/" className="hover:text-green-700">الرئيسية</Link>
         <ChevronLeft className="h-3 w-3" />
         <Link to="/products" className="hover:text-green-700">المنتجات</Link>
@@ -120,7 +120,7 @@ export function ProductDetailsPage() {
           </>
         ) : null}
         <ChevronLeft className="h-3 w-3" />
-        <span className="text-charcoal-500">{product.name}</span>
+        <span className="text-fg-muted">{product.name}</span>
       </nav>
 
       <div className="grid gap-8 md:grid-cols-2">
@@ -128,7 +128,7 @@ export function ProductDetailsPage() {
           <ProductImage
             src={product.images[activeImage] ?? product.images[0]}
             alt={product.name}
-            className="aspect-square w-full rounded-[2rem] border border-cream-200"
+            className="aspect-square w-full rounded-[2rem] border border-line"
           />
           {product.images.length > 1 ? (
             <div className="flex gap-2">
@@ -151,18 +151,18 @@ export function ProductDetailsPage() {
         <div className="space-y-5">
           <div className="space-y-2">
             {categoryName ? <p className="text-xs font-semibold tracking-wide text-gold-700">{categoryName}</p> : null}
-            <h1 className="text-2xl font-bold leading-9 text-ink-800 sm:text-3xl">{product.name}</h1>
-            <p className="text-sm leading-7 text-charcoal-500">{product.shortDescription}</p>
+            <h1 className="text-2xl font-bold leading-9 text-fg sm:text-3xl">{product.name}</h1>
+            <p className="text-sm leading-7 text-fg-muted">{product.shortDescription}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {onRequest ? (
-              <span className="text-lg font-semibold text-charcoal-500">السعر عند التأكيد</span>
+              <span className="text-lg font-semibold text-fg-muted">السعر عند التأكيد</span>
             ) : (
               <>
-                <span className="num text-2xl font-bold text-ink-800">{formatPrice(variant?.price ?? 0)}</span>
+                <span className="num text-2xl font-bold text-fg">{formatPrice(variant?.price ?? 0)}</span>
                 {variant?.compareAtPrice && variant.compareAtPrice > variant.price ? (
-                  <span className="num text-base text-charcoal-400 line-through">
+                  <span className="num text-base text-fg-soft line-through">
                     {formatPrice(variant.compareAtPrice)}
                   </span>
                 ) : null}
@@ -179,7 +179,7 @@ export function ProductDetailsPage() {
 
           {groups.map((group) => (
             <div key={group.id} className="space-y-2">
-              <p className="text-sm font-semibold text-ink-800">{group.name}</p>
+              <p className="text-sm font-semibold text-fg">{group.name}</p>
               <div className="flex flex-wrap gap-2">
                 {group.values.map((value) => {
                   const selected = selection[group.id] === value.id
@@ -192,8 +192,8 @@ export function ProductDetailsPage() {
                         'rounded-full border px-4 py-2 text-sm transition-all',
                         selected
                           ? 'border-green-600 bg-green-600 text-white'
-                          : 'border-charcoal/15 bg-white text-charcoal-600 hover:border-green-600',
-                        !value.available && 'cursor-not-allowed border-dashed text-charcoal-400 line-through opacity-60',
+                          : 'border-line bg-surface text-fg-muted hover:border-green-600',
+                        !value.available && 'cursor-not-allowed border-dashed text-fg-soft line-through opacity-60',
                       )}
                     >
                       {value.label}
@@ -219,7 +219,7 @@ export function ProductDetailsPage() {
           ) : null}
 
           {onRequest ? (
-            <div className="rounded-2xl bg-cream p-4 text-xs leading-6 text-charcoal-500">
+            <div className="rounded-2xl bg-cream dark:bg-surface-2 p-4 text-xs leading-6 text-fg-muted">
               السعر لم يُعلن بعد لهذا المنتج. تقدري تسألي عنه على واتساب وفريق أركان يرد عليك.
               {inquiry ? (
                 <a href={inquiry} target="_blank" rel="noreferrer" className="mt-2 block">
@@ -231,7 +231,7 @@ export function ProductDetailsPage() {
             </div>
           ) : null}
 
-          <div className="grid gap-2 rounded-2xl border border-cream-200 bg-white p-4 text-xs text-charcoal-500 sm:grid-cols-2">
+          <div className="grid gap-2 rounded-2xl border border-line bg-surface p-4 text-xs text-fg-muted sm:grid-cols-2">
             <p className="flex items-center gap-2">
               <Truck className="h-4 w-4 text-green-600" /> توصيل {formatPrice(settings?.delivery.fee ?? 75)} لكل المحافظات
             </p>
@@ -241,14 +241,14 @@ export function ProductDetailsPage() {
           </div>
 
           <div className="space-y-2">
-            <h2 className="text-sm font-semibold text-ink-800">الوصف</h2>
-            <p className="whitespace-pre-line text-sm leading-8 text-charcoal-500">{product.description}</p>
+            <h2 className="text-sm font-semibold text-fg">الوصف</h2>
+            <p className="whitespace-pre-line text-sm leading-8 text-fg-muted">{product.description}</p>
           </div>
 
           {product.tags.length > 0 ? (
             <div className="flex flex-wrap gap-2">
               {product.tags.map((tag) => (
-                <span key={tag} className="rounded-full bg-cream px-3 py-1 text-[0.7rem] text-charcoal-500">
+                <span key={tag} className="rounded-full bg-cream dark:bg-surface-2 px-3 py-1 text-[0.7rem] text-fg-muted">
                   {tag}
                 </span>
               ))}
@@ -259,7 +259,7 @@ export function ProductDetailsPage() {
 
       {related.filter((item) => item.id !== product.id).length > 0 ? (
         <section className="mt-14">
-          <h2 className="text-xl font-bold text-ink-800">منتجات مشابهة</h2>
+          <h2 className="text-xl font-bold text-fg">منتجات مشابهة</h2>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {related
               .filter((item) => item.id !== product.id)
@@ -272,7 +272,7 @@ export function ProductDetailsPage() {
       ) : null}
 
       {!hasAvailableVariant(product) && !onRequest ? (
-        <p className="mt-8 rounded-2xl bg-cream px-4 py-3 text-xs text-charcoal-500">
+        <p className="mt-8 rounded-2xl bg-cream dark:bg-surface-2 px-4 py-3 text-xs text-fg-muted">
           المنتج غير متوفر بكل اختياراته حاليًا — تقدر تسأل عن ميعاد توفره على واتساب.
         </p>
       ) : null}

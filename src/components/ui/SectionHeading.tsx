@@ -31,8 +31,8 @@ export function SectionHeading({
             {eyebrow}
           </span>
         ) : null}
-        <h2 className="text-2xl font-bold text-ink-800 sm:text-3xl">{title}</h2>
-        {description ? <p className="text-sm leading-7 text-charcoal-500 sm:text-base">{description}</p> : null}
+        <h2 className="text-2xl font-bold text-fg sm:text-3xl">{title}</h2>
+        {description ? <p className="text-sm leading-7 text-fg-muted sm:text-base">{description}</p> : null}
       </div>
       {action}
     </div>

@@ -60,8 +60,8 @@ export function CategoriesAdminPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink-800">الأقسام</h1>
-          <p className="text-xs text-charcoal-400">{categories.length} قسم</p>
+          <h1 className="text-xl font-bold text-fg">الأقسام</h1>
+          <p className="text-xs text-fg-soft">{categories.length} قسم</p>
         </div>
         <Button
           className="gap-2"
@@ -75,9 +75,9 @@ export function CategoriesAdminPage() {
         </Button>
       </header>
 
-      <div className="overflow-x-auto rounded-[1.5rem] border border-cream-200 bg-white">
+      <div className="overflow-x-auto rounded-[1.5rem] border border-line bg-surface">
         <table className="w-full min-w-[620px] text-right text-xs">
-          <thead className="bg-cream/60 text-charcoal-500">
+          <thead className="bg-surface-2/70 text-fg-muted">
             <tr>
               <th className="p-3 font-medium">القسم</th>
               <th className="p-3 font-medium">الرابط</th>
@@ -86,19 +86,19 @@ export function CategoriesAdminPage() {
               <th className="p-3 font-medium">إجراءات</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-cream-200">
+          <tbody className="divide-y divide-line">
             {categories.map((category) => (
-              <tr key={category.id} className="hover:bg-cream/30">
+              <tr key={category.id} className="hover:bg-surface-2/40">
                 <td className="p-3">
-                  <p className="font-semibold text-ink-800">{category.name}</p>
-                  <p className="text-[0.65rem] text-charcoal-400">{category.description}</p>
+                  <p className="font-semibold text-fg">{category.name}</p>
+                  <p className="text-[0.65rem] text-fg-soft">{category.description}</p>
                 </td>
-                <td className="p-3 text-charcoal-500" dir="ltr">{category.slug}</td>
-                <td className="num p-3 text-charcoal-500">{category.order}</td>
+                <td className="p-3 text-fg-muted" dir="ltr">{category.slug}</td>
+                <td className="num p-3 text-fg-muted">{category.order}</td>
                 <td className="p-3">
                   <button
                     onClick={() => updateCategory.mutate({ id: category.id, patch: { isVisible: !category.isVisible } })}
-                    className={`rounded-full px-3 py-1 text-[0.65rem] ${category.isVisible ? 'bg-green-100 text-green-700' : 'bg-cream-200 text-charcoal-500'}`}
+                    className={`rounded-full px-3 py-1 text-[0.65rem] ${category.isVisible ? 'bg-green-100 text-green-700' : 'bg-surface-2 text-fg-muted'}`}
                   >
                     {category.isVisible ? 'ظاهر' : 'مخفي'}
                   </button>
@@ -112,7 +112,7 @@ export function CategoriesAdminPage() {
                           deleteCategory.mutate(category.id, { onSuccess: () => toast.success('تم الحذف') })
                         }
                       }}
-                      className="rounded-full p-1.5 text-charcoal-400 hover:bg-danger-soft hover:text-danger"
+                      className="rounded-full p-1.5 text-fg-soft hover:bg-danger-soft hover:text-danger"
                       aria-label="حذف"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -150,7 +150,7 @@ export function CategoriesAdminPage() {
             <Field label="الترتيب">
               <Input type="number" value={draft.order} onChange={(event) => setDraft({ ...draft, order: Number(event.target.value) })} />
             </Field>
-            <label className="mt-6 flex items-center gap-2 text-sm text-charcoal-600">
+            <label className="mt-6 flex items-center gap-2 text-sm text-fg-muted">
               <input type="checkbox" checked={draft.isVisible} onChange={(event) => setDraft({ ...draft, isVisible: event.target.checked })} />
               ظاهر في المتجر
             </label>

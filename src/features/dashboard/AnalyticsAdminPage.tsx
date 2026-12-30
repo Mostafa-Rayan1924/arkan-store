@@ -11,8 +11,8 @@ export function AnalyticsAdminPage() {
   return (
     <div className="space-y-5">
       <header>
-        <h1 className="text-xl font-bold text-ink-800">التحليلات</h1>
-        <p className="text-xs text-charcoal-400">بيانات تجريبية بالكامل — لا تعكس زيارات حقيقية.</p>
+        <h1 className="text-xl font-bold text-fg">التحليلات</h1>
+        <p className="text-xs text-fg-soft">بيانات تجريبية بالكامل — لا تعكس زيارات حقيقية.</p>
       </header>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -22,8 +22,8 @@ export function AnalyticsAdminPage() {
         <StatCard label="مبيعات (تجريبي)" value={formatPrice(analytics?.revenue ?? 0)} tone="dark" />
       </div>
 
-      <section className="rounded-[1.5rem] border border-cream-200 bg-white p-4">
-        <h2 className="mb-3 text-sm font-semibold text-ink-800">الزيارات آخر ١٤ يوم</h2>
+      <section className="rounded-[1.5rem] border border-line bg-surface p-4">
+        <h2 className="mb-3 text-sm font-semibold text-fg">الزيارات آخر ١٤ يوم</h2>
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={analytics?.series ?? []}>
@@ -44,14 +44,14 @@ export function AnalyticsAdminPage() {
           { title: 'الأكثر طلبًا', rows: (analytics?.topOrdered ?? []).map((item) => [item.name, formatNumber(item.orders)]) },
           { title: 'أكثر الأقسام زيارة', rows: (analytics?.topCategories ?? []).map((item) => [item.name, formatNumber(item.visits)]) },
         ].map((block) => (
-          <section key={block.title} className="rounded-[1.5rem] border border-cream-200 bg-white p-4">
-            <h2 className="mb-2 text-sm font-semibold text-ink-800">{block.title}</h2>
+          <section key={block.title} className="rounded-[1.5rem] border border-line bg-surface p-4">
+            <h2 className="mb-2 text-sm font-semibold text-fg">{block.title}</h2>
             <ul className="space-y-2 text-xs">
-              {block.rows.length === 0 ? <li className="text-charcoal-400">لا توجد بيانات</li> : null}
+              {block.rows.length === 0 ? <li className="text-fg-soft">لا توجد بيانات</li> : null}
               {block.rows.map(([name, value]) => (
                 <li key={name} className="flex items-center justify-between gap-2">
-                  <span className="line-clamp-1 text-charcoal-600">{name}</span>
-                  <span className="num text-charcoal-400">{value}</span>
+                  <span className="line-clamp-1 text-fg-muted">{name}</span>
+                  <span className="num text-fg-soft">{value}</span>
                 </li>
               ))}
             </ul>

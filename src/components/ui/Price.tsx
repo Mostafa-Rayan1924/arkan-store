@@ -19,9 +19,9 @@ export function Price({
   }
   return (
     <div className={cn('flex items-baseline gap-2', className)}>
-      <span className={cn('num font-bold text-ink-800', sizes[size])}>{formatPrice(value)}</span>
+      <span className={cn('num font-bold text-fg', sizes[size])}>{formatPrice(value)}</span>
       {compareAt && compareAt > value ? (
-        <span className="num text-sm text-charcoal-400 line-through">{formatPrice(compareAt)}</span>
+        <span className="num text-sm text-fg-soft line-through">{formatPrice(compareAt)}</span>
       ) : null}
     </div>
   )

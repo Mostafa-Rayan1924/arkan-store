@@ -3,7 +3,7 @@ import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTML
 import { cn } from '@/lib/cn'
 
 const base =
-  'w-full rounded-2xl border border-charcoal/15 bg-white px-4 py-3 text-[0.95rem] text-ink-800 placeholder:text-charcoal-400 transition-colors focus:border-green-600 focus:outline-none disabled:bg-cream-200'
+  'w-full rounded-2xl border border-line bg-surface px-4 py-3 text-[0.95rem] text-fg placeholder:text-fg-soft transition-colors focus:border-green-600 focus:outline-none disabled:bg-surface-2'
 
 export function Field({
   label,
@@ -22,13 +22,13 @@ export function Field({
 }) {
   return (
     <label className={cn('block space-y-1.5', className)}>
-      <span className="flex items-center gap-1 text-sm font-medium text-ink-800">
+      <span className="flex items-center gap-1 text-sm font-medium text-fg">
         {label}
         {required ? <span className="text-danger">*</span> : null}
       </span>
       {children}
       {error ? <span className="block text-xs text-danger">{error}</span> : hint ? (
-        <span className="block text-xs text-charcoal-400">{hint}</span>
+        <span className="block text-xs text-fg-soft">{hint}</span>
       ) : null}
     </label>
   )
@@ -49,7 +49,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(
   function Select({ className, children, ...rest }, ref) {
     return (
-      <select ref={ref} className={cn(base, 'appearance-none bg-white pl-10', className)} {...rest}>
+      <select ref={ref} className={cn(base, 'appearance-none bg-surface pl-10', className)} {...rest}>
         {children}
       </select>
     )

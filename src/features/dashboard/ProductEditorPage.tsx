@@ -184,6 +184,11 @@ export function ProductEditorPage() {
       optionGroups,
       variants: builtVariants,
       dataSource: 'manual',
+      needs: editing?.needs ?? [],
+      rating: editing?.rating ?? 0,
+      reviewCount: editing?.reviewCount ?? 0,
+      reviews: editing?.reviews ?? [],
+      isBestSeller: editing?.isBestSeller ?? false,
     }
 
     try {
@@ -205,7 +210,7 @@ export function ProductEditorPage() {
   return (
     <div className="space-y-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-bold text-ink-800">{editing ? 'تعديل منتج' : 'منتج جديد'}</h1>
+        <h1 className="text-xl font-bold text-fg">{editing ? 'تعديل منتج' : 'منتج جديد'}</h1>
         <div className="flex gap-2">
           <Button variant="ghost" onClick={() => navigate('/dashboard/products')}>إلغاء</Button>
           <Button onClick={save} loading={saving}>حفظ</Button>
@@ -213,8 +218,8 @@ export function ProductEditorPage() {
       </header>
 
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <section className="space-y-4 rounded-[1.5rem] border border-cream-200 bg-white p-4">
-          <h2 className="text-sm font-semibold text-ink-800">بيانات المنتج</h2>
+        <section className="space-y-4 rounded-[1.5rem] border border-line bg-surface p-4">
+          <h2 className="text-sm font-semibold text-fg">بيانات المنتج</h2>
           <Field label="اسم المنتج" required>
             <Input value={name} onChange={(event) => setName(event.target.value)} placeholder="مثال: بادي لوشن كانز ٣٠٠ جم" />
           </Field>
@@ -244,11 +249,11 @@ export function ProductEditorPage() {
             <Textarea value={images} onChange={(event) => setImages(event.target.value)} rows={3} dir="ltr" />
           </Field>
           <div className="flex flex-wrap gap-3">
-            <label className="flex items-center gap-2 text-sm text-charcoal-600">
+            <label className="flex items-center gap-2 text-sm text-fg-muted">
               <input type="checkbox" checked={isActive} onChange={(event) => setIsActive(event.target.checked)} />
               نشط في المتجر
             </label>
-            <label className="flex items-center gap-2 text-sm text-charcoal-600">
+            <label className="flex items-center gap-2 text-sm text-fg-muted">
               <input type="checkbox" checked={isFeatured} onChange={(event) => setIsFeatured(event.target.checked)} />
               منتج مميز
             </label>
@@ -256,8 +261,8 @@ export function ProductEditorPage() {
         </section>
 
         <section className="space-y-4">
-          <div className="rounded-[1.5rem] border border-cream-200 bg-white p-4">
-            <h2 className="mb-2 text-sm font-semibold text-ink-800">معاينة الصورة</h2>
+          <div className="rounded-[1.5rem] border border-line bg-surface p-4">
+            <h2 className="mb-2 text-sm font-semibold text-fg">معاينة الصورة</h2>
             <ProductImage
               src={images.split('\n')[0]?.trim()}
               alt={name || 'معاينة'}
@@ -265,19 +270,19 @@ export function ProductEditorPage() {
             />
           </div>
 
-          <div className="rounded-[1.5rem] border border-cream-200 bg-white p-4">
+          <div className="rounded-[1.5rem] border border-line bg-surface p-4">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-ink-800">مجموعات الخيارات</h2>
+              <h2 className="text-sm font-semibold text-fg">مجموعات الخيارات</h2>
               <Button size="sm" variant="outline" className="gap-1" onClick={addGroup}>
                 <Plus className="h-3.5 w-3.5" /> مجموعة
               </Button>
             </div>
             {groups.length === 0 ? (
-              <p className="text-xs text-charcoal-400">منتج بسيط بدون خيارات. أضيفي مجموعة زي «الحجم» أو «النوع» لو محتاجة.</p>
+              <p className="text-xs text-fg-soft">منتج بسيط بدون خيارات. أضيفي مجموعة زي «الحجم» أو «النوع» لو محتاجة.</p>
             ) : (
               <div className="space-y-3">
                 {groups.map((group, groupIndex) => (
-                  <div key={group.id} className="rounded-2xl border border-cream-200 p-3">
+                  <div key={group.id} className="rounded-2xl border border-line p-3">
                     <div className="flex items-center gap-2">
                       <Input
                         value={group.name}
@@ -292,7 +297,7 @@ export function ProductEditorPage() {
                       />
                       <button
                         onClick={() => setGroups((current) => current.filter((_, index) => index !== groupIndex))}
-                        className="rounded-full p-2 text-charcoal-400 hover:bg-danger-soft hover:text-danger"
+                        className="rounded-full p-2 text-fg-soft hover:bg-danger-soft hover:text-danger"
                         aria-label="حذف المجموعة"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -319,7 +324,7 @@ export function ProductEditorPage() {
                               )
                             }
                           />
-                          <label className="flex items-center gap-1 text-[0.65rem] text-charcoal-500">
+                          <label className="flex items-center gap-1 text-[0.65rem] text-fg-muted">
                             <input
                               type="checkbox"
                               checked={value.isAvailable}
@@ -352,7 +357,7 @@ export function ProductEditorPage() {
                                 ),
                               )
                             }
-                            className="rounded-full p-1.5 text-charcoal-400 hover:bg-danger-soft hover:text-danger"
+                            className="rounded-full p-1.5 text-fg-soft hover:bg-danger-soft hover:text-danger"
                             aria-label="حذف القيمة"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -383,14 +388,14 @@ export function ProductEditorPage() {
         </section>
       </div>
 
-      <section className="rounded-[1.5rem] border border-cream-200 bg-white p-4">
-        <h2 className="mb-3 text-sm font-semibold text-ink-800">أسعار التركيبات</h2>
+      <section className="rounded-[1.5rem] border border-line bg-surface p-4">
+        <h2 className="mb-3 text-sm font-semibold text-fg">أسعار التركيبات</h2>
         {variants.length === 0 ? (
-          <p className="text-xs text-charcoal-400">أضيفي قيمة واحدة على الأقل في كل مجموعة لعرض التركيبات.</p>
+          <p className="text-xs text-fg-soft">أضيفي قيمة واحدة على الأقل في كل مجموعة لعرض التركيبات.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] text-right text-xs">
-              <thead className="text-charcoal-400">
+              <thead className="text-fg-soft">
                 <tr>
                   <th className="pb-2 font-medium">التركيبة</th>
                   <th className="pb-2 font-medium">السعر</th>
@@ -398,10 +403,10 @@ export function ProductEditorPage() {
                   <th className="pb-2 font-medium">متاح</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-cream-200">
+              <tbody className="divide-y divide-line">
                 {variants.map((variant, index) => (
                   <tr key={variant.key}>
-                    <td className="py-2 text-charcoal-600">{labelOf(variant.selectedOptions) || 'المنتج الأساسي'}</td>
+                    <td className="py-2 text-fg-muted">{labelOf(variant.selectedOptions) || 'المنتج الأساسي'}</td>
                     <td className="py-2">
                       <Input
                         type="number"

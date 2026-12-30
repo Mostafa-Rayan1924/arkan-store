@@ -1,5 +1,16 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft, BadgeCheck, Leaf, MessageCircle, Sparkles, Truck } from 'lucide-react'
+import { motion } from 'framer-motion'
+import {
+  ArrowLeft,
+  BadgeCheck,
+  Leaf,
+  MessageCircle,
+  PackageCheck,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Truck,
+} from 'lucide-react'
 import { useBundles, useCategories, useOffers, useProducts, useSettings } from '@/hooks/queries'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Button } from '@/components/ui/Button'
@@ -7,119 +18,226 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { ProductCard } from '@/features/products/ProductCard'
 import { BundleCard } from '@/features/bundles/BundleCard'
 import { ProductCardSkeleton } from '@/components/ui/Skeleton'
+import { Rating } from '@/components/ui/Rating'
 import { formatPrice } from '@/lib/format'
 import { buildWhatsappLink } from '@/lib/whatsapp'
+import { bestPrice } from '@/features/products/lib'
 
-const featureIcons = [Leaf, Truck, MessageCircle, Sparkles]
+const fadeUp = {
+  hidden: { opacity: 0, y: 18 },
+  show: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
+  }),
+}
 
 export function HomePage() {
   const { data: settings } = useSettings()
   const { data: categories = [] } = useCategories()
   const { data: featured = [], isLoading: loadingFeatured } = useProducts({ featuredOnly: true })
-  const { data: newest = [], isLoading: loadingNewest } = useProducts({ sort: 'newest' })
+  const { data: all = [] } = useProducts({ sort: 'newest' })
   const { data: bundles = [] } = useBundles()
   const { data: offers = [] } = useOffers()
   useDocumentTitle(
     'أركان | منتجات طبيعية وعضوية للعناية بالشعر والبشرة والجسم',
-    'متجر أركان للمنتجات الطبيعية والعضوية: زيوت، خلطات، وعناية بالشعر والبشرة والجسم. اطلب عبر واتساب.',
+    'متجر أركان للمنتجات الطبيعية والعضوية: زيوت، خلطات، وعناية بالشعر والبشرة والجسم. توصيل لكل المحافظات وطلب عبر واتساب.',
   )
 
   const visible = settings?.home.visibleSections
-  const categoryName = (id: string) => categories.find((category) => category.id === id)?.name
+  const categoryOf = (id: string) => categories.find((category) => category.id === id)
+  const bestSellers = all.filter((product) => product.isBestSeller).slice(0, 4)
+  const reviews = all.flatMap((product) => product.reviews.slice(0, 1).map((review) => ({ ...review, product }))).slice(0, 3)
+  const ratingAverage = all.length
+    ? Math.round((all.reduce((sum, product) => sum + product.rating, 0) / all.length) * 10) / 10
+    : 0
+  const reviewTotal = all.reduce((sum, product) => sum + product.reviewCount, 0)
   const whatsappLink = settings
     ? buildWhatsappLink(settings.whatsappNumber, 'مرحبًا أركان، عايزة أستفسر عن المنتجات.')
     : null
+  const heroProduct = all.find((product) => product.id === 'prd-body-lotion') ?? featured[0]
+  const secondProduct = all.find((product) => product.id === 'prd-shaan-gel') ?? featured[1]
 
   return (
-    <div className="pb-6">
-      <section className="relative overflow-hidden bg-cream">
-        <div className="organic-glow absolute inset-0" />
-        <div className="container-page relative grid gap-10 py-12 md:grid-cols-2 md:items-center md:py-20">
-          <div className="w-full space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-white/70 px-4 py-1.5 text-xs font-semibold text-gold-700">
+    <div className="pb-10">
+      {/* ------------------------------- hero ------------------------------- */}
+      <section className="relative overflow-hidden border-b border-line bg-cream dark:bg-[#131A1F]">
+        <div className="organic-glow absolute inset-0 opacity-90 dark:opacity-40" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent dark:from-[#12181D]" />
+        <div className="container-page relative grid items-center gap-10 py-10 md:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
+          <div>
+            <motion.span
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              custom={0.02}
+              className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-surface/80 px-4 py-1.5 text-[0.7rem] font-bold tracking-[0.12em] text-gold-700 shadow-card dark:text-gold-400"
+            >
               <Leaf className="h-3.5 w-3.5" />
               {settings?.tagline ?? 'Natural, Organic, Pure'}
-            </span>
-            <h1 className="text-balance text-3xl font-extrabold leading-tight text-ink-800 sm:text-4xl lg:text-5xl">
+            </motion.span>
+
+            <motion.h1
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              custom={0.08}
+              className="mt-5 text-balance font-display text-[2.15rem] font-extrabold leading-[1.18] text-fg sm:text-5xl lg:text-[3.4rem]"
+            >
               {settings?.home.heroTitle ?? 'طبيعي، عضوي، نقي'}
-            </h1>
-            <p className="max-w-lg text-sm leading-8 text-charcoal-500 sm:text-base">{settings?.home.heroSubtitle}</p>
-            <div className="flex flex-wrap items-center gap-3">
+              <span className="mt-2 block bg-gradient-to-l from-green-700 via-green-600 to-gold-600 bg-clip-text text-[1.55rem] font-bold text-transparent sm:text-3xl lg:text-4xl">
+                عناية من قلب الطبيعة
+              </span>
+            </motion.h1>
+
+            <motion.p
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              custom={0.14}
+              className="mt-5 max-w-xl text-sm leading-8 text-fg-muted sm:text-[0.98rem]"
+            >
+              {settings?.home.heroSubtitle}
+            </motion.p>
+
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              custom={0.2}
+              className="mt-5 flex items-start gap-2 rounded-2xl border border-green-500/25 bg-green-100/60 px-4 py-3 text-[0.78rem] font-medium leading-6 text-green-800 dark:border-green-500/25 dark:bg-green-900/25 dark:text-green-200"
+            >
+              <Truck className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{settings?.deliveryNote}</span>
+            </motion.div>
+
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              custom={0.26}
+              className="mt-6 flex flex-wrap items-center gap-3"
+            >
               <Link to="/products">
-                <Button size="lg" className="gap-2">
+                <Button size="lg" className="gap-2 px-7">
                   {settings?.home.heroCtaLabel ?? 'تسوقي الآن'}
                   <ArrowLeft className="h-4 w-4" />
                 </Button>
               </Link>
               {whatsappLink ? (
                 <a href={whatsappLink} target="_blank" rel="noreferrer">
-                  <Button size="lg" variant="outline" className="gap-2">
+                  <Button size="lg" variant="outline" className="gap-2 px-6">
                     <MessageCircle className="h-4 w-4" />
-                    اسألي على واتساب
+                    اطلبي على واتساب
                   </Button>
                 </a>
               ) : null}
-            </div>
-            <dl className="grid max-w-md grid-cols-3 gap-3 pt-4">
+            </motion.div>
+
+            <motion.dl
+              variants={fadeUp}
+              initial="hidden"
+              animate="show"
+              custom={0.32}
+              className="mt-8 grid max-w-lg grid-cols-3 gap-3"
+            >
               {[
-                { label: 'منتجات طبيعية', value: '١٠٠٪' },
-                { label: 'توصيل لكل المحافظات', value: '٧٥ ج' },
-                { label: 'طلب عبر واتساب', value: 'مباشر' },
-              ].map((item) => (
-                <div key={item.label} className="rounded-2xl bg-white/70 p-3 text-center">
-                  <dt className="text-[0.65rem] text-charcoal-400">{item.label}</dt>
-                  <dd className="font-display text-sm font-bold text-green-700">{item.value}</dd>
+                { label: 'قسم', value: categories.length },
+                { label: 'منتج طبيعي', value: all.length },
+                { label: 'تقييم العملاء', value: ratingAverage },
+              ].map((stat) => (
+                <div key={stat.label} className="rounded-2xl border border-line bg-surface/70 px-3 py-3 text-center">
+                  <dd className="num font-display text-xl font-extrabold text-fg">{stat.value}</dd>
+                  <dt className="mt-0.5 text-[0.66rem] text-fg-muted">{stat.label}</dt>
                 </div>
               ))}
-            </dl>
+            </motion.dl>
           </div>
 
-          <div className="relative">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[3rem] border border-white/70 bg-white shadow-lift">
-              <img
-                src={settings?.home.heroImage ?? '/products/instagram/DhaPqM2vDDk.jpg'}
-                alt="منتجات أركان"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-4 right-2 flex items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-soft sm:right-6">
-              <BadgeCheck className="h-5 w-5 text-green-600" />
-              <div className="text-[0.7rem] leading-4">
-                <p className="font-semibold text-ink-800">مكونات طبيعية</p>
-                <p className="text-charcoal-400">من اختيار أركان</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="container-page -mt-6 md:-mt-8">
-        <div className="grid gap-3 rounded-[1.75rem] border border-cream-200 bg-white p-4 shadow-soft sm:grid-cols-2 lg:grid-cols-4">
-          {(settings?.home.featureItems ?? []).map((feature, index) => {
-            const Icon = featureIcons[index % featureIcons.length]
-            return (
-              <div key={feature.id} className="flex items-start gap-3 rounded-2xl p-3">
-                <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-ink-800">{feature.title}</p>
-                  <p className="text-xs leading-6 text-charcoal-400">{feature.description}</p>
+          {/* composed visual */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mx-auto w-full max-w-md lg:max-w-none"
+          >
+            <div className="relative overflow-hidden rounded-[2.4rem] border border-line bg-surface p-3 shadow-lift">
+              <div className="relative overflow-hidden rounded-[2rem] bg-cream dark:bg-surface-2">
+                {heroProduct?.images[0] ? (
+                  <img
+                    src={heroProduct.images[0]}
+                    alt={heroProduct.name}
+                    className="h-[19rem] w-full object-contain object-center sm:h-[22rem] lg:h-[24rem]"
+                  />
+                ) : (
+                  <div className="h-[19rem] w-full" />
+                )}
+                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl bg-surface/92 px-3 py-2 backdrop-blur">
+                  <div className="min-w-0">
+                    <p className="truncate text-[0.72rem] font-bold text-fg">{heroProduct?.name ?? 'منتجات أركان'}</p>
+                    <p className="num text-[0.68rem] text-fg-muted">
+                      {heroProduct ? `من ${formatPrice(bestPrice(heroProduct))}` : ''}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-gold-500/15 px-2.5 py-1 text-[0.62rem] font-bold text-gold-700 dark:text-gold-300">
+                    الأكثر مبيعًا
+                  </span>
                 </div>
               </div>
-            )
-          })}
+            </div>
+
+            {secondProduct?.images[0] ? (
+              <div className="absolute -bottom-6 right-2 hidden w-32 overflow-hidden rounded-3xl border border-line bg-surface p-2 shadow-lift sm:block lg:-right-6 lg:w-40">
+                <img
+                  src={secondProduct.images[0]}
+                  alt={secondProduct.name}
+                  className="h-28 w-full rounded-2xl object-cover lg:h-32"
+                />
+              </div>
+            ) : null}
+
+            <div className="absolute -top-4 left-0 flex items-center gap-2 rounded-2xl border border-line bg-surface px-3 py-2 shadow-lift lg:-left-6">
+              <Star className="h-4 w-4 fill-gold-500 text-gold-500" />
+              <div className="leading-tight">
+                <p className="num text-xs font-extrabold text-fg">{ratingAverage} / 5</p>
+                <p className="text-[0.6rem] text-fg-muted">{reviewTotal}+ تقييم</p>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
+      {/* --------------------------- delivery strip --------------------------- */}
+      <section className="container-page -mt-6 md:-mt-8">
+        <div className="grid gap-2 rounded-[1.6rem] border border-line bg-surface p-3 shadow-soft sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { icon: Truck, title: 'توصيل لكل المحافظات', body: 'رسوم ثابتة ٧٥ جنيهًا على كل الطلبات.' },
+            { icon: PackageCheck, title: 'مجاني فوق ٦٠٠ جنيه', body: 'التوصيل بيبقى مجاني لما الطلب يوصل ٦٠٠ جنيه.' },
+            { icon: MessageCircle, title: 'التأكيد على واتساب', body: 'طلبك يوصل لفريق أركان برسالة منظمة.' },
+            { icon: ShieldCheck, title: 'منتجات أصلية', body: 'من اختيار أركان ومصادرها الموثقة.' },
+          ].map((item) => (
+            <div key={item.title} className="flex items-start gap-3 rounded-2xl px-3 py-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300">
+                <item.icon className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[0.82rem] font-bold text-fg">{item.title}</p>
+                <p className="mt-0.5 text-[0.7rem] leading-5 text-fg-muted">{item.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ------------------------------ categories ------------------------------ */}
       {visible?.categories !== false ? (
-        <section className="container-page mt-14">
+        <section className="container-page mt-14 md:mt-16">
           <SectionHeading
             eyebrow="الأقسام"
-            title="ابدئي من القسم اللي يناسبك"
-            description="زيوت، خلطات، عناية بالشعر والبشرة والجسم، ومستلزمات الحمام المغربي."
+            title="ابدئي من اللي محتاجاه"
+            description="بشرة، شعر، جسم، وحمام مغربي — كل قسم فيه اختياراته وأحجامه."
             action={
-              <Link to="/products" className="text-sm font-semibold text-green-700 hover:text-green-800">
+              <Link to="/products" className="text-sm font-semibold text-green-700 hover:underline dark:text-green-400">
                 كل المنتجات ←
               </Link>
             }
@@ -131,84 +249,111 @@ export function HomePage() {
                 <Link
                   key={category.id}
                   to={`/products?category=${category.slug}`}
-                  className="group flex flex-col items-center gap-2 rounded-[1.5rem] border border-cream-200 bg-white p-4 text-center transition-all hover:-translate-y-1 hover:border-green-200 hover:shadow-soft"
+                  className="group relative overflow-hidden rounded-[1.4rem] border border-line bg-surface p-4 transition-all hover:-translate-y-1 hover:border-green-500/40 hover:shadow-soft"
                 >
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-cream text-green-700 transition-colors group-hover:bg-green-100">
+                  <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-green-500 to-gold-500 opacity-0 transition-opacity group-hover:opacity-100" />
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-cream text-green-700 dark:bg-surface-2 dark:text-green-300">
                     <Leaf className="h-5 w-5" />
                   </span>
-                  <span className="text-xs font-semibold text-ink-800">{category.name}</span>
+                  <p className="mt-3 text-[0.82rem] font-bold text-fg">{category.name}</p>
+                  <p className="num mt-0.5 text-[0.66rem] text-fg-soft">
+                    {all.filter((product) => product.categoryId === category.id).length} منتج
+                  </p>
                 </Link>
               ))}
           </div>
         </section>
       ) : null}
 
-      {visible?.featured !== false ? (
+      {/* ----------------------------- best sellers ----------------------------- */}
+      {visible?.bestSellers !== false && bestSellers.length > 0 ? (
         <section className="container-page mt-16">
-          <SectionHeading eyebrow="مختارة لك" title="منتجات مميزة" description="أكثر المنتجات اللي بنرشحها للبداية." />
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {loadingFeatured
-              ? Array.from({ length: 4 }).map((_, index) => <ProductCardSkeleton key={index} />)
-              : featured
-                  .slice(0, 8)
-                  .map((product) => (
-                    <ProductCard key={product.id} product={product} categoryName={categoryName(product.categoryId)} />
-                  ))}
+          <SectionHeading
+            eyebrow="الأكثر مبيعًا"
+            title="اللي الكل بيطلبه"
+            description="المنتجات اللي بتتكرر في الطلبات عند أركان."
+            action={
+              <Link to="/products?sort=featured" className="text-sm font-semibold text-green-700 hover:underline dark:text-green-400">
+                شوفي الكل ←
+              </Link>
+            }
+          />
+          <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {bestSellers.map((product, index) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                rank={index + 1}
+                categoryName={categoryOf(product.categoryId)?.name}
+              />
+            ))}
           </div>
         </section>
       ) : null}
 
+      {/* ------------------------------- featured ------------------------------- */}
+      {visible?.featured !== false ? (
+        <section className="container-page mt-16">
+          <SectionHeading eyebrow="مختارة لك" title="منتجات مميزة" description="ترشيحات فريق أركان للبداية." />
+          <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {loadingFeatured
+              ? Array.from({ length: 4 }).map((_, index) => <ProductCardSkeleton key={index} />)
+              : featured.slice(0, 8).map((product) => (
+                  <ProductCard key={product.id} product={product} categoryName={categoryOf(product.categoryId)?.name} />
+                ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* -------------------------------- bundles -------------------------------- */}
       {visible?.bundles !== false && bundles.length > 0 ? (
-        <section className="mt-16 bg-cream py-14">
+        <section className="mt-16 border-y border-line bg-cream py-14 dark:bg-[#141B21]">
           <div className="container-page">
             <SectionHeading
               eyebrow="باقات موفرة"
               title="باقات أركان"
               description="أكثر من منتج في باقة واحدة بسعر أقل."
               action={
-                <Link to="/bundles" className="text-sm font-semibold text-green-700 hover:text-green-800">
+                <Link to="/bundles" className="text-sm font-semibold text-green-700 hover:underline dark:text-green-400">
                   كل الباقات ←
                 </Link>
               }
             />
             <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {bundles.slice(0, 4).map((bundle) => (
-                <BundleCard key={bundle.id} bundle={bundle} products={newest} />
+                <BundleCard key={bundle.id} bundle={bundle} products={all} />
               ))}
             </div>
           </div>
         </section>
       ) : null}
 
+      {/* -------------------------------- offers -------------------------------- */}
       {visible?.offers !== false && offers.length > 0 ? (
         <section className="container-page mt-16">
-          <div className="overflow-hidden rounded-[2rem] bg-charcoal text-cream">
-            <div className="grid gap-6 p-8 md:grid-cols-[1.2fr_1fr] md:items-center md:p-10">
+          <div className="relative overflow-hidden rounded-[2rem] bg-charcoal text-cream">
+            <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_15%_20%,#5BAA8B_0,transparent_45%),radial-gradient(circle_at_85%_80%,#B6803B_0,transparent_45%)]" />
+            <div className="relative grid gap-6 p-7 md:grid-cols-[1.15fr_1fr] md:items-center md:p-10">
               <div className="space-y-3">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs text-gold-300">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[0.68rem] text-gold-300">
                   <Sparkles className="h-3.5 w-3.5" /> عروض سارية
                 </span>
-                <h2 className="text-2xl font-bold text-cream">عروض أركان الحالية</h2>
-                <p className="max-w-lg text-sm leading-7 text-cream/70">
-                  {offers
-                    .slice(0, 2)
-                    .map((offer) => offer.name)
-                    .join(' — ')}
+                <h2 className="font-display text-2xl font-extrabold text-cream">عروض أركان الحالية</h2>
+                <p className="max-w-lg text-[0.82rem] leading-7 text-cream/75">
+                  {offers.slice(0, 2).map((offer) => offer.name).join(' — ')}
                 </p>
                 <Link to="/offers">
-                  <Button variant="gold" className="mt-2">
-                    شوفي كل العروض
-                  </Button>
+                  <Button variant="gold" className="mt-1">شوفي كل العروض</Button>
                 </Link>
               </div>
               <ul className="space-y-2">
                 {offers.slice(0, 3).map((offer) => (
                   <li
                     key={offer.id}
-                    className="flex items-center justify-between gap-3 rounded-2xl bg-white/5 px-4 py-3 text-xs text-cream/80"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-[0.74rem] text-cream/85"
                   >
-                    <span>{offer.name}</span>
-                    <span className="num shrink-0 rounded-full bg-gold-500/20 px-2 py-1 text-[0.65rem] text-gold-300">
+                    <span className="line-clamp-1">{offer.name}</span>
+                    <span className="num shrink-0 rounded-full bg-gold-500/20 px-2 py-1 text-[0.62rem] text-gold-300">
                       {offer.discountType === 'percent' ? `${offer.discountValue}%` : formatPrice(offer.discountValue)}
                     </span>
                   </li>
@@ -219,102 +364,111 @@ export function HomePage() {
         </section>
       ) : null}
 
-      {visible?.newest !== false ? (
-        <section className="container-page mt-16">
-          <SectionHeading eyebrow="وصل حديثًا" title="أحدث المنتجات" />
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {loadingNewest
-              ? Array.from({ length: 4 }).map((_, index) => <ProductCardSkeleton key={index} />)
-              : newest
-                  .slice(0, 4)
-                  .map((product) => (
-                    <ProductCard key={product.id} product={product} categoryName={categoryName(product.categoryId)} />
-                  ))}
-          </div>
-        </section>
-      ) : null}
-
-      {visible?.about !== false ? (
-        <section className="container-page mt-16">
-          <div className="grid items-center gap-8 rounded-[2rem] border border-cream-200 bg-white p-6 md:grid-cols-2 md:p-10">
-            <div className="space-y-4">
-              <SectionHeading eyebrow="حكايتنا" title={settings?.home.aboutTitle ?? 'عن أركان'} />
-              <p className="text-sm leading-8 text-charcoal-500">{settings?.home.aboutBody}</p>
-              <div className="flex flex-wrap gap-2 text-xs text-charcoal-500">
-                {['زيوت طبيعية', 'خلطات', 'عناية بالشعر', 'عناية بالبشرة', 'الحمام المغربي'].map((tag) => (
-                  <span key={tag} className="rounded-full bg-cream px-3 py-1.5">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <img
-                src="/products/instagram/DhSZhwtPxtn.jpg"
-                alt="فرع أركان"
-                className="h-48 w-full rounded-[1.5rem] object-cover"
-                loading="lazy"
-              />
-              <img
-                src="/products/instagram/DhfcdzehxWZ.jpg"
-                alt="فرع أركان"
-                className="mt-6 h-48 w-full rounded-[1.5rem] object-cover"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </section>
-      ) : null}
-
+      {/* ------------------------------ reviews ------------------------------ */}
       {visible?.testimonials !== false ? (
         <section className="container-page mt-16">
           <SectionHeading
             eyebrow="آراء العملاء"
-            title="تجارب من عميلات أركان"
-            description="مقتطفات من مراجعات نُشرت على حساب أركان."
+            title="تقييمات العميلات"
+            description="تقييمات توضيحية للمرحلة التجريبية — تُستبدل بتقييمات حقيقية عند ربط الباك إند."
           />
-          <div className="mt-6 grid gap-3 md:grid-cols-3">
-            {[
-              { name: 'منى', text: 'المنتجات وصلت بسرعة والتغليف جميل جدًا.' },
-              { name: 'سارة', text: 'البادي لوشن ريحته تحفة وترطيبه طويل.' },
-              { name: 'هبة', text: 'التعامل على واتساب سهل جدًا والرد سريع.' },
-            ].map((review) => (
-              <figure key={review.name} className="rounded-[1.5rem] border border-cream-200 bg-white p-5">
-                <blockquote className="text-sm leading-7 text-charcoal-500">«{review.text}»</blockquote>
-                <figcaption className="mt-3 text-xs font-semibold text-ink-800">{review.name}</figcaption>
-              </figure>
-            ))}
+          <div className="mt-6 grid gap-4 lg:grid-cols-[0.8fr_1.6fr]">
+            <div className="flex flex-col justify-center gap-2 rounded-[1.6rem] border border-line bg-surface p-6 text-center">
+              <p className="num font-display text-4xl font-extrabold text-fg">{ratingAverage}</p>
+              <div className="flex justify-center">
+                <Rating value={ratingAverage} showValue={false} size="md" />
+              </div>
+              <p className="num text-[0.72rem] text-fg-muted">من {reviewTotal}+ تقييم</p>
+              <div className="mt-3 space-y-1.5">
+                {[5, 4, 3].map((stars, index) => (
+                  <div key={stars} className="flex items-center gap-2">
+                    <span className="num w-3 text-[0.65rem] text-fg-soft">{stars}</span>
+                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2">
+                      <div className="h-full rounded-full bg-gold-500" style={{ width: `${[78, 16, 6][index]}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {reviews.map((review) => (
+                <figure key={review.id} className="flex flex-col gap-2 rounded-[1.4rem] border border-line bg-surface p-4">
+                  <div className="flex items-center justify-between">
+                    <Rating value={review.rating} showValue={false} />
+                    {review.verified ? <BadgeCheck className="h-4 w-4 text-green-600" /> : null}
+                  </div>
+                  <blockquote className="text-[0.78rem] leading-6 text-fg-muted">«{review.body}»</blockquote>
+                  <figcaption className="mt-auto text-[0.68rem] font-semibold text-fg">
+                    {review.author}
+                    <span className="font-normal text-fg-soft"> · {review.product.name}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
-          <p className="mt-3 text-[0.7rem] text-charcoal-400">آراء توضيحية للمرحلة التجريبية.</p>
         </section>
       ) : null}
 
+      {/* -------------------------------- about -------------------------------- */}
+      {visible?.about !== false ? (
+        <section className="container-page mt-16">
+          <div className="grid items-center gap-8 rounded-[2rem] border border-line bg-surface p-5 md:grid-cols-2 md:p-8">
+            <div className="space-y-4">
+              <SectionHeading eyebrow="حكايتنا" title={settings?.home.aboutTitle ?? 'عن أركان'} />
+              <p className="text-[0.86rem] leading-8 text-fg-muted">{settings?.home.aboutBody}</p>
+              <div className="flex flex-wrap gap-2">
+                {['زيوت طبيعية', 'خلطات', 'عناية بالشعر', 'عناية بالبشرة', 'الحمام المغربي'].map((tag) => (
+                  <span key={tag} className="rounded-full bg-cream px-3 py-1.5 text-[0.68rem] font-medium text-fg-muted dark:bg-surface-2">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <Link to="/about" className="inline-block">
+                <Button variant="outline" size="sm">اعرفي أكتر</Button>
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <img src="/products/instagram/DhSZhwtPxtn.jpg" alt="فرع أركان" className="h-44 w-full rounded-[1.3rem] object-cover" loading="lazy" />
+              <img src="/products/instagram/DhfcdzehxWZ.jpg" alt="فرع أركان" className="mt-5 h-44 w-full rounded-[1.3rem] object-cover" loading="lazy" />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* ------------------------------- contact ------------------------------- */}
       {visible?.contact !== false ? (
         <section className="container-page mt-16">
-          <div className="rounded-[2rem] bg-green-700 p-8 text-center text-white md:p-12">
-            <h2 className="text-2xl font-bold text-white">عندك سؤال؟ كلمينا على واتساب</h2>
-            <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-white/80">
-              فريق أركان بيرد على استفساراتك عن المنتجات والمكونات وأوقات التوصيل.
-            </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-3">
-              {whatsappLink ? (
-                <a href={whatsappLink} target="_blank" rel="noreferrer">
-                  <Button variant="gold" size="lg" className="gap-2">
-                    <MessageCircle className="h-4 w-4" /> افتحي واتساب
+          <div className="overflow-hidden rounded-[2rem] border border-green-700/20 bg-green-700 dark:border-green-500/20 dark:bg-[#1B3A2F]">
+            <div className="grid items-center gap-6 p-7 md:grid-cols-[1.4fr_1fr] md:p-10">
+              <div>
+                <h2 className="font-display text-xl font-extrabold text-white sm:text-2xl">عندك سؤال؟ كلمينا على واتساب</h2>
+                <p className="mt-2 max-w-xl text-[0.82rem] leading-7 text-white/85">
+                  فريق أركان بيرد على استفساراتك عن المنتجات والمكونات وأوقات التوصيل.
+                </p>
+                <p className="mt-3 text-[0.72rem] text-white/70">{settings?.deliveryNote}</p>
+              </div>
+              <div className="flex flex-col gap-2 sm:flex-row md:justify-end">
+                {whatsappLink ? (
+                  <a href={whatsappLink} target="_blank" rel="noreferrer" className="inline-flex">
+                    <Button variant="gold" size="lg" className="w-full gap-2">
+                      <MessageCircle className="h-4 w-4" /> افتحي واتساب
+                    </Button>
+                  </a>
+                ) : (
+                  <p className="rounded-2xl bg-white/10 px-4 py-3 text-[0.72rem] text-white">
+                    رقم واتساب المتجر غير مضبوط في الإعدادات.
+                  </p>
+                )}
+                <Link to="/contact" className="inline-flex">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="w-full border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+                  >
+                    بيانات التواصل
                   </Button>
-                </a>
-              ) : (
-                <p className="rounded-2xl bg-white/10 px-4 py-3 text-xs">رقم واتساب المتجر غير مضبوط في الإعدادات.</p>
-              )}
-              <Link to="/contact">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"
-                >
-                  بيانات التواصل
-                </Button>
-              </Link>
+                </Link>
+              </div>
             </div>
           </div>
         </section>

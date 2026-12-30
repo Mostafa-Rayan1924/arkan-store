@@ -16,8 +16,8 @@ export function OffersPage() {
     <div className="container-page py-10">
       <header className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-700">العروض</p>
-        <h1 className="text-2xl font-bold text-ink-800 sm:text-3xl">عروض أركان الحالية</h1>
-        <p className="max-w-2xl text-sm leading-7 text-charcoal-500">
+        <h1 className="text-2xl font-bold text-fg sm:text-3xl">عروض أركان الحالية</h1>
+        <p className="max-w-2xl text-sm leading-7 text-fg-muted">
           العروض تُطبق تلقائيًا في السلة. كل عرض له تاريخ بداية ونهاية، والعروض المنتهية لا تظهر هنا ولا تُحسب.
         </p>
       </header>
@@ -25,7 +25,7 @@ export function OffersPage() {
       {isLoading ? (
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {Array.from({ length: 4 }).map((_, index) => (
-            <div key={index} className="h-32 animate-pulse rounded-[1.5rem] bg-cream-200" />
+            <div key={index} className="h-32 animate-pulse rounded-[1.5rem] bg-surface-2" />
           ))}
         </div>
       ) : offers.length === 0 ? (
@@ -39,12 +39,12 @@ export function OffersPage() {
               .map((id) => products.find((product) => product.id === id)?.name)
               .filter(Boolean)
             return (
-              <article key={offer.id} className="rounded-[1.5rem] border border-cream-200 bg-white p-5">
+              <article key={offer.id} className="rounded-[1.5rem] border border-line bg-surface p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
-                    <h2 className="text-base font-semibold text-ink-800">{offer.name}</h2>
+                    <h2 className="text-base font-semibold text-fg">{offer.name}</h2>
                     {offer.description ? (
-                      <p className="text-xs leading-6 text-charcoal-400">{offer.description}</p>
+                      <p className="text-xs leading-6 text-fg-soft">{offer.description}</p>
                     ) : null}
                   </div>
                   <Badge tone="gold">
@@ -57,11 +57,11 @@ export function OffersPage() {
                   </Badge>
                 </div>
                 {targetNames.length > 0 ? (
-                  <p className="mt-3 text-xs text-charcoal-500">يسري على: {targetNames.join('، ')}</p>
+                  <p className="mt-3 text-xs text-fg-muted">يسري على: {targetNames.join('، ')}</p>
                 ) : (
-                  <p className="mt-3 text-xs text-charcoal-500">يسري على كل الطلبات</p>
+                  <p className="mt-3 text-xs text-fg-muted">يسري على كل الطلبات</p>
                 )}
-                <p className="mt-1 text-[0.7rem] text-charcoal-400">
+                <p className="mt-1 text-[0.7rem] text-fg-soft">
                   من {formatDate(offer.startDate)} إلى {formatDate(offer.endDate)}
                 </p>
                 <Link to="/products" className="mt-4 inline-block">

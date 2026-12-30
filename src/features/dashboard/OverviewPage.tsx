@@ -21,8 +21,8 @@ export function OverviewPage() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink-800">نظرة عامة</h1>
-          <p className="text-xs text-charcoal-400">كل الأرقام تجريبية لمرحلة الـ Frontend.</p>
+          <h1 className="text-xl font-bold text-fg">نظرة عامة</h1>
+          <p className="text-xs text-fg-soft">كل الأرقام تجريبية لمرحلة الـ Frontend.</p>
         </div>
         <Link to="/dashboard/products" className="text-xs font-semibold text-green-700 hover:underline">
           إدارة المنتجات ←
@@ -44,10 +44,10 @@ export function OverviewPage() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-        <section className="rounded-[1.5rem] border border-cream-200 bg-white p-4">
+        <section className="rounded-[1.5rem] border border-line bg-surface p-4">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-ink-800">حركة الزيارات</h2>
-            <span className="text-[0.65rem] text-charcoal-400">بيانات تجريبية</span>
+            <h2 className="text-sm font-semibold text-fg">حركة الزيارات</h2>
+            <span className="text-[0.65rem] text-fg-soft">بيانات تجريبية</span>
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -71,27 +71,27 @@ export function OverviewPage() {
           </div>
         </section>
 
-        <section className="rounded-[1.5rem] border border-cream-200 bg-white p-4">
-          <h2 className="mb-3 text-sm font-semibold text-ink-800">الأكثر مشاهدة</h2>
+        <section className="rounded-[1.5rem] border border-line bg-surface p-4">
+          <h2 className="mb-3 text-sm font-semibold text-fg">الأكثر مشاهدة</h2>
           <ul className="space-y-2">
             {(analytics?.topViewed ?? []).map((item) => (
               <li key={item.productId} className="flex items-center justify-between gap-2 text-xs">
-                <span className="line-clamp-1 text-charcoal-600">{item.name}</span>
-                <span className="num shrink-0 text-charcoal-400">{formatNumber(item.views)}</span>
+                <span className="line-clamp-1 text-fg-muted">{item.name}</span>
+                <span className="num shrink-0 text-fg-soft">{formatNumber(item.views)}</span>
               </li>
             ))}
           </ul>
         </section>
       </div>
 
-      <section className="rounded-[1.5rem] border border-cream-200 bg-white p-4">
+      <section className="rounded-[1.5rem] border border-line bg-surface p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-ink-800">أحدث الطلبات</h2>
+          <h2 className="text-sm font-semibold text-fg">أحدث الطلبات</h2>
           <Link to="/dashboard/orders" className="text-xs text-green-700 hover:underline">كل الطلبات ←</Link>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-right text-xs">
-            <thead className="text-charcoal-400">
+            <thead className="text-fg-soft">
               <tr>
                 <th className="pb-2 font-medium">رقم الطلب</th>
                 <th className="pb-2 font-medium">العميل</th>
@@ -100,13 +100,13 @@ export function OverviewPage() {
                 <th className="pb-2 font-medium">الحالة</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-cream-200">
+            <tbody className="divide-y divide-line">
               {orders.slice(0, 5).map((order) => (
                 <tr key={order.id}>
-                  <td className="num py-2 font-semibold text-ink-800">{order.number}</td>
-                  <td className="py-2 text-charcoal-600">{order.customer.name}</td>
-                  <td className="py-2 text-charcoal-400">{formatDateTime(order.createdAt)}</td>
-                  <td className="num py-2 text-charcoal-600">{formatPrice(order.totals.total)}</td>
+                  <td className="num py-2 font-semibold text-fg">{order.number}</td>
+                  <td className="py-2 text-fg-muted">{order.customer.name}</td>
+                  <td className="py-2 text-fg-soft">{formatDateTime(order.createdAt)}</td>
+                  <td className="num py-2 text-fg-muted">{formatPrice(order.totals.total)}</td>
                   <td className="py-2">
                     <Badge tone={orderStatusTone(order.status)}>{orderStatusLabel(order.status)}</Badge>
                   </td>
@@ -115,7 +115,7 @@ export function OverviewPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-[0.65rem] text-charcoal-400">
+        <p className="mt-3 text-[0.65rem] text-fg-soft">
           الطلبات التجريبية لا تأتي تلقائيًا من واتساب؛ تُضاف كنماذج لعرض تجربة الإدارة.
         </p>
       </section>

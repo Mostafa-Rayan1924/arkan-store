@@ -16,7 +16,7 @@ export function SettingsAdminPage() {
     if (settings && !draft) setDraft(settings)
   }, [settings, draft])
 
-  if (!draft) return <p className="text-sm text-charcoal-400">جاري التحميل...</p>
+  if (!draft) return <p className="text-sm text-fg-soft">جاري التحميل...</p>
 
   const save = async () => {
     await updateSettings.mutateAsync(draft)
@@ -27,15 +27,15 @@ export function SettingsAdminPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink-800">إعدادات المتجر</h1>
-          <p className="text-xs text-charcoal-400">التغييرات تنعكس على واجهة العميل بعد الحفظ.</p>
+          <h1 className="text-xl font-bold text-fg">إعدادات المتجر</h1>
+          <p className="text-xs text-fg-soft">التغييرات تنعكس على واجهة العميل بعد الحفظ.</p>
         </div>
         <Button onClick={save}>حفظ التغييرات</Button>
       </header>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="space-y-3 rounded-[1.5rem] border border-cream-200 bg-white p-4">
-          <h2 className="text-sm font-semibold text-ink-800">بيانات المتجر</h2>
+        <section className="space-y-3 rounded-[1.5rem] border border-line bg-surface p-4">
+          <h2 className="text-sm font-semibold text-fg">بيانات المتجر</h2>
           <Field label="اسم المتجر">
             <Input value={draft.storeName} onChange={(event) => setDraft({ ...draft, storeName: event.target.value })} />
           </Field>
@@ -48,7 +48,7 @@ export function SettingsAdminPage() {
           <Field label="نص الشريط العلوي">
             <Input value={draft.announcement} onChange={(event) => setDraft({ ...draft, announcement: event.target.value })} />
           </Field>
-          <label className="flex items-center gap-2 text-sm text-charcoal-600">
+          <label className="flex items-center gap-2 text-sm text-fg-muted">
             <input
               type="checkbox"
               checked={draft.announcementEnabled}
@@ -58,8 +58,8 @@ export function SettingsAdminPage() {
           </label>
         </section>
 
-        <section className="space-y-3 rounded-[1.5rem] border border-cream-200 bg-white p-4">
-          <h2 className="text-sm font-semibold text-ink-800">التواصل</h2>
+        <section className="space-y-3 rounded-[1.5rem] border border-line bg-surface p-4">
+          <h2 className="text-sm font-semibold text-fg">التواصل</h2>
           <Field label="رقم واتساب" hint="مثال: 01156581025 أو 201156581025">
             <Input value={draft.whatsappNumber} onChange={(event) => setDraft({ ...draft, whatsappNumber: event.target.value })} dir="ltr" />
           </Field>
@@ -77,8 +77,8 @@ export function SettingsAdminPage() {
           </Field>
         </section>
 
-        <section className="space-y-3 rounded-[1.5rem] border border-cream-200 bg-white p-4">
-          <h2 className="text-sm font-semibold text-ink-800">التوصيل</h2>
+        <section className="space-y-3 rounded-[1.5rem] border border-line bg-surface p-4">
+          <h2 className="text-sm font-semibold text-fg">التوصيل</h2>
           <Field label="رسوم التوصيل (جنيه)">
             <Input
               type="number"
@@ -88,7 +88,7 @@ export function SettingsAdminPage() {
               }
             />
           </Field>
-          <label className="flex items-center gap-2 text-sm text-charcoal-600">
+          <label className="flex items-center gap-2 text-sm text-fg-muted">
             <input
               type="checkbox"
               checked={draft.delivery.freeDeliveryEnabled}
@@ -136,9 +136,9 @@ export function SettingsAdminPage() {
           </div>
         </section>
 
-        <section className="space-y-3 rounded-[1.5rem] border border-cream-200 bg-white p-4">
-          <h2 className="text-sm font-semibold text-ink-800">ألوان الهوية</h2>
-          <p className="text-[0.68rem] leading-5 text-charcoal-400">
+        <section className="space-y-3 rounded-[1.5rem] border border-line bg-surface p-4">
+          <h2 className="text-sm font-semibold text-fg">ألوان الهوية</h2>
+          <p className="text-[0.68rem] leading-5 text-fg-soft">
             الألوان مستخرجة من الشعار. تعديلها هنا يغيّر متغيرات الـ CSS المستخدمة في الواجهة.
           </p>
           <div className="grid grid-cols-2 gap-3">
@@ -154,7 +154,7 @@ export function SettingsAdminPage() {
                     type="color"
                     value={draft.theme[key]}
                     onChange={(event) => setDraft({ ...draft, theme: { ...draft.theme, [key]: event.target.value } })}
-                    className="h-10 w-12 rounded-lg border border-cream-200"
+                    className="h-10 w-12 rounded-lg border border-line"
                   />
                   <Input
                     value={draft.theme[key]}

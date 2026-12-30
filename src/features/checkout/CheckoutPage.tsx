@@ -100,13 +100,13 @@ export function CheckoutPage() {
 
   return (
     <div className="container-page py-10">
-      <h1 className="text-2xl font-bold text-ink-800 sm:text-3xl">إتمام الطلب</h1>
-      <p className="mt-1 text-sm text-charcoal-500">
+      <h1 className="text-2xl font-bold text-fg sm:text-3xl">إتمام الطلب</h1>
+      <p className="mt-1 text-sm text-fg-muted">
         بعد ما تكتبي بياناتك، هنفتح واتساب برسالة فيها كل تفاصيل الطلب. التأكيد النهائي من فريق أركان.
       </p>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 rounded-[1.5rem] border border-cream-200 bg-white p-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 rounded-[1.5rem] border border-line bg-surface p-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="الاسم بالكامل" required error={errors.name?.message}>
               <Input placeholder="مثال: منى عبد الرحمن" {...register('name')} />
@@ -166,26 +166,26 @@ export function CheckoutPage() {
             <MessageCircle className="h-4 w-4" />
             تأكيد وإرسال على واتساب
           </Button>
-          <p className="text-center text-[0.68rem] leading-5 text-charcoal-400">
+          <p className="text-center text-[0.68rem] leading-5 text-fg-soft">
             الضغط على الزر بيفتح واتساب برسالة جاهزة. الطلب مايتسجلش عند التاجر إلا بعد ما تبعتيه ويتأكد.
           </p>
         </form>
 
-        <aside className="h-fit space-y-4 rounded-[1.5rem] border border-cream-200 bg-white p-5">
-          <h2 className="text-base font-semibold text-ink-800">ملخص الطلب</h2>
+        <aside className="h-fit space-y-4 rounded-[1.5rem] border border-line bg-surface p-5">
+          <h2 className="text-base font-semibold text-fg">ملخص الطلب</h2>
           <ul className="space-y-2">
             {lines.map((line) => (
               <li key={line.itemId} className="flex items-start justify-between gap-3 text-xs">
                 <div>
-                  <p className="font-semibold text-ink-800">{line.name}</p>
-                  <p className="text-charcoal-400">الكمية: {line.quantity}</p>
+                  <p className="font-semibold text-fg">{line.name}</p>
+                  <p className="text-fg-soft">الكمية: {line.quantity}</p>
                 </div>
-                <span className="num shrink-0 text-charcoal-500">{formatPrice(line.total)}</span>
+                <span className="num shrink-0 text-fg-muted">{formatPrice(line.total)}</span>
               </li>
             ))}
           </ul>
-          <dl className="space-y-2 border-t border-cream-200 pt-3 text-sm">
-            <div className="flex justify-between text-charcoal-500">
+          <dl className="space-y-2 border-t border-line pt-3 text-sm">
+            <div className="flex justify-between text-fg-muted">
               <dt>إجمالي المنتجات</dt>
               <dd className="num">{formatPrice(totals.itemsSubtotal)}</dd>
             </div>
@@ -201,11 +201,11 @@ export function CheckoutPage() {
                 <dd className="num">{formatPrice(totals.bundleSavings)}</dd>
               </div>
             ) : null}
-            <div className="flex justify-between text-charcoal-500">
+            <div className="flex justify-between text-fg-muted">
               <dt>التوصيل</dt>
               <dd className="num">{totals.deliveryFee === 0 ? 'مجاني' : formatPrice(totals.deliveryFee)}</dd>
             </div>
-            <div className="flex justify-between border-t border-cream-200 pt-3 text-base font-bold text-ink-800">
+            <div className="flex justify-between border-t border-line pt-3 text-base font-bold text-fg">
               <dt>الإجمالي</dt>
               <dd className="num">{formatPrice(totals.total)}</dd>
             </div>

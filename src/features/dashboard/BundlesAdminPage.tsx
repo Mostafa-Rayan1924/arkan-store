@@ -98,8 +98,8 @@ export function BundlesAdminPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink-800">الباقات</h1>
-          <p className="text-xs text-charcoal-400">{bundles.length} باقة</p>
+          <h1 className="text-xl font-bold text-fg">الباقات</h1>
+          <p className="text-xs text-fg-soft">{bundles.length} باقة</p>
         </div>
         <Button
           className="gap-2"
@@ -125,11 +125,11 @@ export function BundlesAdminPage() {
           const original = bundleOriginalTotal(bundle, products)
           const contents = bundleContents(bundle, products)
           return (
-            <article key={bundle.id} className="rounded-[1.5rem] border border-cream-200 bg-white p-4">
+            <article key={bundle.id} className="rounded-[1.5rem] border border-line bg-surface p-4">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-semibold text-ink-800">{bundle.name}</h2>
-                  <p className="text-[0.68rem] text-charcoal-400">
+                  <h2 className="text-sm font-semibold text-fg">{bundle.name}</h2>
+                  <p className="text-[0.68rem] text-fg-soft">
                     {formatDate(bundle.startDate)} — {formatDate(bundle.endDate)}
                   </p>
                 </div>
@@ -137,13 +137,13 @@ export function BundlesAdminPage() {
                   {isBundleActive(bundle) ? 'متاحة' : 'غير متاحة'}
                 </Badge>
               </div>
-              <p className="mt-2 text-[0.7rem] leading-6 text-charcoal-500">
+              <p className="mt-2 text-[0.7rem] leading-6 text-fg-muted">
                 {contents.map((entry) => `${entry.product.name} × ${entry.item.quantity}`).join(' + ') || 'بدون منتجات'}
               </p>
-              <p className="num mt-2 text-xs text-charcoal-600">
+              <p className="num mt-2 text-xs text-fg-muted">
                 {formatPrice(bundle.bundlePrice)}
                 {original > bundle.bundlePrice ? (
-                  <span className="text-charcoal-400 line-through"> · {formatPrice(original)}</span>
+                  <span className="text-fg-soft line-through"> · {formatPrice(original)}</span>
                 ) : null}
               </p>
               <div className="mt-3 flex items-center gap-2">
@@ -166,7 +166,7 @@ export function BundlesAdminPage() {
                       deleteBundle.mutate(bundle.id, { onSuccess: () => toast.success('تم الحذف') })
                     }
                   }}
-                  className="ml-auto rounded-full p-1.5 text-charcoal-400 hover:bg-danger-soft hover:text-danger"
+                  className="ml-auto rounded-full p-1.5 text-fg-soft hover:bg-danger-soft hover:text-danger"
                   aria-label="حذف"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -202,9 +202,9 @@ export function BundlesAdminPage() {
             <Textarea value={description} onChange={(event) => setDescription(event.target.value)} />
           </Field>
 
-          <div className="rounded-2xl border border-cream-200 p-3">
+          <div className="rounded-2xl border border-line p-3">
             <div className="mb-2 flex items-center justify-between">
-              <p className="text-sm font-semibold text-ink-800">منتجات الباقة</p>
+              <p className="text-sm font-semibold text-fg">منتجات الباقة</p>
               <Button
                 size="sm"
                 variant="outline"
@@ -260,7 +260,7 @@ export function BundlesAdminPage() {
                     />
                     <button
                       onClick={() => setItems(items.filter((_, entryIndex) => entryIndex !== index))}
-                      className="rounded-full p-1.5 text-charcoal-400 hover:bg-danger-soft hover:text-danger"
+                      className="rounded-full p-1.5 text-fg-soft hover:bg-danger-soft hover:text-danger"
                       aria-label="حذف"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -268,9 +268,9 @@ export function BundlesAdminPage() {
                   </div>
                 )
               })}
-              {items.length === 0 ? <p className="text-xs text-charcoal-400">أضيفي منتجات للباقة.</p> : null}
+              {items.length === 0 ? <p className="text-xs text-fg-soft">أضيفي منتجات للباقة.</p> : null}
             </div>
-            <p className="num mt-2 text-xs text-charcoal-500">إجمالي سعر المنتجات: {formatPrice(draftOriginal)}</p>
+            <p className="num mt-2 text-xs text-fg-muted">إجمالي سعر المنتجات: {formatPrice(draftOriginal)}</p>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
@@ -298,7 +298,7 @@ export function BundlesAdminPage() {
               <Input type="date" value={endDate} onChange={(event) => setEndDate(event.target.value)} />
             </Field>
           </div>
-          <label className="flex items-center gap-2 text-sm text-charcoal-600">
+          <label className="flex items-center gap-2 text-sm text-fg-muted">
             <input type="checkbox" checked={isActive} onChange={(event) => setIsActive(event.target.checked)} />
             الباقة مفعّلة
           </label>

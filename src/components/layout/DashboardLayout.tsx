@@ -50,7 +50,7 @@ export function DashboardLayout() {
           className={({ isActive }) =>
             cn(
               'flex items-center gap-2.5 rounded-2xl px-3 py-2.5 text-sm transition-colors',
-              isActive ? 'bg-white/10 text-white' : 'text-cream/65 hover:bg-white/5 hover:text-white',
+              isActive ? 'bg-surface/10 text-white' : 'text-cream/65 hover:bg-surface/5 hover:text-white',
             )
           }
         >
@@ -62,7 +62,7 @@ export function DashboardLayout() {
   )
 
   return (
-    <div className="min-h-screen bg-offwhite">
+    <div className="min-h-screen bg-bg">
       <aside className="fixed inset-y-0 right-0 z-30 hidden w-64 flex-col bg-ink-800 p-4 lg:flex">
         <div className="mb-6 flex items-center gap-2 px-2">
           <img src={settings?.logoUrl ?? '/logo.jpg'} alt="أركان" className="h-10 w-10 rounded-full object-cover ring-1 ring-gold-500/40" />
@@ -73,7 +73,7 @@ export function DashboardLayout() {
         </div>
         {nav}
         <div className="mt-auto space-y-2 px-1">
-          <NavLink to="/" className="flex items-center gap-2 rounded-2xl px-3 py-2 text-xs text-cream/60 hover:bg-white/5 hover:text-white">
+          <NavLink to="/" className="flex items-center gap-2 rounded-2xl px-3 py-2 text-xs text-cream/60 hover:bg-surface/5 hover:text-white">
             <Store className="h-4 w-4" /> عرض المتجر
           </NavLink>
           <button
@@ -81,7 +81,7 @@ export function DashboardLayout() {
               logout()
               navigate('/dashboard/login')
             }}
-            className="flex w-full items-center gap-2 rounded-2xl px-3 py-2 text-xs text-cream/60 hover:bg-white/5 hover:text-white"
+            className="flex w-full items-center gap-2 rounded-2xl px-3 py-2 text-xs text-cream/60 hover:bg-surface/5 hover:text-white"
           >
             <LogOut className="h-4 w-4" /> تسجيل الخروج
           </button>
@@ -89,12 +89,12 @@ export function DashboardLayout() {
       </aside>
 
       <div className="lg:mr-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-cream-200 bg-white/90 px-4 backdrop-blur lg:px-8">
-          <button onClick={() => setOpen(true)} className="rounded-full p-2 text-charcoal lg:hidden" aria-label="القائمة">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-line bg-bg/90 px-4 backdrop-blur lg:px-8">
+          <button onClick={() => setOpen(true)} className="rounded-full p-2 text-fg lg:hidden" aria-label="القائمة">
             <Menu className="h-5 w-5" />
           </button>
-          <p className="text-sm font-semibold text-ink-800">مرحبًا، {user.name}</p>
-          <span className="rounded-full bg-cream px-3 py-1 text-[0.65rem] text-charcoal-500">بيانات تجريبية</span>
+          <p className="text-sm font-semibold text-fg">مرحبًا، {user.name}</p>
+          <span className="rounded-full bg-cream dark:bg-surface-2 px-3 py-1 text-[0.65rem] text-fg-muted">بيانات تجريبية</span>
         </header>
 
         {open ? (

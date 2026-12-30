@@ -7,7 +7,7 @@ const tones: Record<Tone, string> = {
   green: 'bg-green-100 text-green-700',
   gold: 'bg-gold-100 text-gold-700',
   dark: 'bg-charcoal text-cream',
-  muted: 'bg-cream-200 text-charcoal-500',
+  muted: 'bg-surface-2 text-fg-muted',
   danger: 'bg-danger-soft text-danger',
 }
 

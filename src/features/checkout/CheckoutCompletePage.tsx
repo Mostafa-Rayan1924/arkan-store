@@ -29,12 +29,12 @@ export function CheckoutCompletePage() {
 
   return (
     <div className="container-page max-w-2xl py-14">
-      <div className="rounded-[2rem] border border-cream-200 bg-white p-6 text-center sm:p-10">
+      <div className="rounded-[2rem] border border-line bg-surface p-6 text-center sm:p-10">
         <span className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-green-700">
           <CheckCircle2 className="h-7 w-7" />
         </span>
-        <h1 className="text-2xl font-bold text-ink-800">جهزنا رسالة الطلب</h1>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-charcoal-500">
+        <h1 className="text-2xl font-bold text-fg">جهزنا رسالة الطلب</h1>
+        <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-fg-muted">
           لو واتساب ما فتحش تلقائيًا، اضغطي على الزر تحت وابعتيه لفريق أركان. بعد ما تبعتيه، الفريق بيراجع الطلب
           ويأكد معاك التفاصيل والتوصيل.
         </p>
@@ -46,7 +46,7 @@ export function CheckoutCompletePage() {
           </p>
         </div>
 
-        {total ? <p className="mt-4 text-sm text-charcoal-500">الإجمالي في الرسالة: <span className="num font-bold text-ink-800">{formatPrice(total)}</span></p> : null}
+        {total ? <p className="mt-4 text-sm text-fg-muted">الإجمالي في الرسالة: <span className="num font-bold text-fg">{formatPrice(total)}</span></p> : null}
 
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           {link ? (
@@ -68,7 +68,7 @@ export function CheckoutCompletePage() {
         {message ? (
           <details className="mt-6 text-right">
             <summary className="cursor-pointer text-xs font-semibold text-green-700">معاينة الرسالة</summary>
-            <pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded-2xl bg-cream p-4 text-[0.72rem] leading-6 text-charcoal-600">
+            <pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded-2xl bg-cream dark:bg-surface-2 p-4 text-[0.72rem] leading-6 text-fg-muted">
               {message}
             </pre>
           </details>

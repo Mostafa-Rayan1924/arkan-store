@@ -15,7 +15,7 @@ export function StatCard({
   tone?: 'cream' | 'green' | 'gold' | 'dark'
 }) {
   const tones = {
-    cream: 'bg-white border-cream-200 text-ink-800',
+    cream: 'bg-surface border-line text-fg',
     green: 'bg-green-700 border-green-700 text-white',
     gold: 'bg-gold-600 border-gold-600 text-white',
     dark: 'bg-charcoal border-charcoal text-cream',

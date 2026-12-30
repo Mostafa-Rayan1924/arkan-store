@@ -13,11 +13,12 @@ export interface Category {
   name: string;
   slug: string;
   description?: string;
-  image?: string;
   order: number;
   isVisible: boolean;
   createdAt: ISODate;
   updatedAt: ISODate;
+  need?: Need;
+  image?: string;
 }
 
 /** A value inside an option group, e.g. «150 مل» or «أصلي». */
@@ -57,6 +58,18 @@ export interface ProductVariant {
 
 export type DataSource = 'instagram' | 'whatsapp-channel' | 'placeholder' | 'manual';
 
+/** Shopping need used by the catalog filters (بشرة / شعر / جسم / حمام). */
+export type Need = 'hair' | 'skin' | 'body' | 'bath';
+
+export interface ProductReview {
+  id: ID;
+  author: string;
+  rating: number;
+  date: ISODate;
+  body: string;
+  verified: boolean;
+}
+
 export interface Product {
   id: ID;
   name: string;
@@ -77,6 +90,12 @@ export interface Product {
   sourceUrl?: string;
   sourceDate?: ISODate;
   order?: number;
+  /** Which needs this product serves, for the catalog filters. */
+  needs: Need[];
+  rating: number;
+  reviewCount: number;
+  reviews: ProductReview[];
+  isBestSeller: boolean;
 }
 
 /* ---------------------------------- bundles --------------------------------- */
@@ -289,6 +308,8 @@ export interface StoreSettings {
   address: string;
   announcement: string;
   announcementEnabled: boolean;
+  /** The delivery promise shown on the home page, product page and cart. */
+  deliveryNote: string;
   theme: ThemeColors;
   delivery: DeliverySettings;
   home: HomeContent;

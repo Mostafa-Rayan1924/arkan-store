@@ -13,8 +13,8 @@ export function BundlesPage() {
     <div className="container-page py-10">
       <header className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-700">الباقات</p>
-        <h1 className="text-2xl font-bold text-ink-800 sm:text-3xl">باقات أركان</h1>
-        <p className="max-w-2xl text-sm leading-7 text-charcoal-500">
+        <h1 className="text-2xl font-bold text-fg sm:text-3xl">باقات أركان</h1>
+        <p className="max-w-2xl text-sm leading-7 text-fg-muted">
           باقات تجمع أكثر من منتج بسعر أقل. الباقات تظهر فقط خلال فترة العرض، وتُعاد مراجعة تاريخ العرض عند الإضافة
           للسلة وعند إتمام الطلب.
         </p>

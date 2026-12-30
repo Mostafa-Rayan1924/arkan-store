@@ -21,15 +21,15 @@ export function OrdersAdminPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink-800">الطلبات</h1>
-          <p className="text-xs text-charcoal-400">
+          <h1 className="text-xl font-bold text-fg">الطلبات</h1>
+          <p className="text-xs text-fg-soft">
             طلبات تجريبية لعرض تجربة الإدارة — لا تصل تلقائيًا من واتساب.
           </p>
         </div>
         <select
           value={statusFilter}
           onChange={(event) => setStatusFilter(event.target.value as OrderStatus | '')}
-          className="h-10 rounded-2xl border border-charcoal/15 bg-white px-4 text-xs outline-none"
+          className="h-10 rounded-2xl border border-line bg-surface px-4 text-xs outline-none"
         >
           <option value="">كل الحالات</option>
           {orderStatuses.map((status) => (
@@ -38,9 +38,9 @@ export function OrdersAdminPage() {
         </select>
       </header>
 
-      <div className="overflow-x-auto rounded-[1.5rem] border border-cream-200 bg-white">
+      <div className="overflow-x-auto rounded-[1.5rem] border border-line bg-surface">
         <table className="w-full min-w-[760px] text-right text-xs">
-          <thead className="bg-cream/60 text-charcoal-500">
+          <thead className="bg-surface-2/70 text-fg-muted">
             <tr>
               <th className="p-3 font-medium">رقم الطلب</th>
               <th className="p-3 font-medium">العميل</th>
@@ -51,18 +51,18 @@ export function OrdersAdminPage() {
               <th className="p-3 font-medium">تعديل</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-cream-200">
+          <tbody className="divide-y divide-line">
             {filtered.map((order) => (
-              <tr key={order.id} className="hover:bg-cream/30">
+              <tr key={order.id} className="hover:bg-surface-2/40">
                 <td className="p-3">
                   <button onClick={() => setSelected(order)} className="num font-semibold text-green-700 hover:underline">
                     {order.number}
                   </button>
                 </td>
-                <td className="p-3 text-charcoal-600">{order.customer.name}</td>
-                <td className="num p-3 text-charcoal-500" dir="ltr">{order.customer.phone}</td>
-                <td className="p-3 text-charcoal-400">{formatDateTime(order.createdAt)}</td>
-                <td className="num p-3 text-charcoal-600">{formatPrice(order.totals.total)}</td>
+                <td className="p-3 text-fg-muted">{order.customer.name}</td>
+                <td className="num p-3 text-fg-muted" dir="ltr">{order.customer.phone}</td>
+                <td className="p-3 text-fg-soft">{formatDateTime(order.createdAt)}</td>
+                <td className="num p-3 text-fg-muted">{formatPrice(order.totals.total)}</td>
                 <td className="p-3"><Badge tone={orderStatusTone(order.status)}>{orderStatusLabel(order.status)}</Badge></td>
                 <td className="p-3">
                   <select
@@ -70,7 +70,7 @@ export function OrdersAdminPage() {
                     onChange={(event) =>
                       updateStatus.mutate({ id: order.id, status: event.target.value as OrderStatus })
                     }
-                    className="rounded-xl border border-charcoal/15 bg-white px-2 py-1 text-[0.7rem] outline-none"
+                    className="rounded-xl border border-line bg-surface px-2 py-1 text-[0.7rem] outline-none"
                   >
                     {orderStatuses.map((status) => (
                       <option key={status} value={status}>{orderStatusLabel(status)}</option>
@@ -86,41 +86,41 @@ export function OrdersAdminPage() {
       <Drawer open={Boolean(selected)} onClose={() => setSelected(null)} title={selected ? `طلب ${selected.number}` : 'طلب'}>
         {selected ? (
           <div className="space-y-4 text-xs">
-            <div className="rounded-2xl bg-cream p-3">
-              <p className="font-semibold text-ink-800">{selected.customer.name}</p>
-              <p className="num text-charcoal-500" dir="ltr">{selected.customer.phone}</p>
-              <p className="mt-1 leading-6 text-charcoal-500">
+            <div className="rounded-2xl bg-cream dark:bg-surface-2 p-3">
+              <p className="font-semibold text-fg">{selected.customer.name}</p>
+              <p className="num text-fg-muted" dir="ltr">{selected.customer.phone}</p>
+              <p className="mt-1 leading-6 text-fg-muted">
                 {selected.customer.governorate} — {selected.customer.area}
                 <br />
                 {selected.customer.address}
               </p>
-              {selected.customer.notes ? <p className="mt-1 text-charcoal-400">ملاحظات: {selected.customer.notes}</p> : null}
+              {selected.customer.notes ? <p className="mt-1 text-fg-soft">ملاحظات: {selected.customer.notes}</p> : null}
             </div>
 
             <ul className="space-y-2">
               {selected.items.map((item, index) => (
-                <li key={index} className="flex items-start justify-between gap-2 border-b border-cream-200 pb-2">
+                <li key={index} className="flex items-start justify-between gap-2 border-b border-line pb-2">
                   <div>
-                    <p className="font-semibold text-ink-800">{item.name}</p>
-                    <p className="text-charcoal-400">
+                    <p className="font-semibold text-fg">{item.name}</p>
+                    <p className="text-fg-soft">
                       {item.options.map((option) => option.valueLabel).join(' · ')} — الكمية {item.quantity}
                     </p>
                   </div>
-                  <span className="num shrink-0 text-charcoal-600">{formatPrice(item.lineTotal)}</span>
+                  <span className="num shrink-0 text-fg-muted">{formatPrice(item.lineTotal)}</span>
                 </li>
               ))}
             </ul>
 
             <dl className="space-y-1">
-              <div className="flex justify-between"><dt className="text-charcoal-500">المنتجات</dt><dd className="num">{formatPrice(selected.totals.itemsSubtotal)}</dd></div>
+              <div className="flex justify-between"><dt className="text-fg-muted">المنتجات</dt><dd className="num">{formatPrice(selected.totals.itemsSubtotal)}</dd></div>
               {selected.totals.productDiscount > 0 ? (
                 <div className="flex justify-between text-green-700"><dt>خصم المنتجات</dt><dd className="num">-{formatPrice(selected.totals.productDiscount)}</dd></div>
               ) : null}
               {selected.totals.bundleSavings > 0 ? (
                 <div className="flex justify-between text-green-700"><dt>توفير الباقات</dt><dd className="num">{formatPrice(selected.totals.bundleSavings)}</dd></div>
               ) : null}
-              <div className="flex justify-between"><dt className="text-charcoal-500">التوصيل</dt><dd className="num">{selected.totals.deliveryFee === 0 ? 'مجاني' : formatPrice(selected.totals.deliveryFee)}</dd></div>
-              <div className="flex justify-between border-t border-cream-200 pt-2 text-sm font-bold text-ink-800"><dt>الإجمالي</dt><dd className="num">{formatPrice(selected.totals.total)}</dd></div>
+              <div className="flex justify-between"><dt className="text-fg-muted">التوصيل</dt><dd className="num">{selected.totals.deliveryFee === 0 ? 'مجاني' : formatPrice(selected.totals.deliveryFee)}</dd></div>
+              <div className="flex justify-between border-t border-line pt-2 text-sm font-bold text-fg"><dt>الإجمالي</dt><dd className="num">{formatPrice(selected.totals.total)}</dd></div>
             </dl>
 
             <div className="flex flex-wrap gap-2">

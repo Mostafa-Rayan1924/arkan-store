@@ -50,8 +50,8 @@ export function CartPage() {
 
   return (
     <div className="container-page py-10">
-      <h1 className="text-2xl font-bold text-ink-800 sm:text-3xl">سلة التسوق</h1>
-      <p className="mt-1 text-sm text-charcoal-500">راجعي المنتجات والاختيارات قبل إتمام الطلب.</p>
+      <h1 className="text-2xl font-bold text-fg sm:text-3xl">سلة التسوق</h1>
+      <p className="mt-1 text-sm text-fg-muted">راجعي المنتجات والاختيارات قبل إتمام الطلب.</p>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
         <div className="space-y-3">
@@ -61,7 +61,7 @@ export function CartPage() {
             return (
               <article
                 key={item.id}
-                className="flex gap-3 rounded-[1.5rem] border border-cream-200 bg-white p-3 sm:p-4"
+                className="flex gap-3 rounded-[1.5rem] border border-line bg-surface p-3 sm:p-4"
               >
                 <ProductImage
                   src={item.snapshot.image}
@@ -72,20 +72,20 @@ export function CartPage() {
                   <div className="flex items-start justify-between gap-2">
                     <Link
                       to={item.kind === 'bundle' ? `/bundles/${item.snapshot.slug}` : `/products/${item.snapshot.slug}`}
-                      className="text-sm font-semibold leading-6 text-ink-800 hover:text-green-700"
+                      className="text-sm font-semibold leading-6 text-fg hover:text-green-700"
                     >
                       {itemLabel(item)}
                     </Link>
                     <button
                       onClick={() => removeItem(item.id)}
                       aria-label="حذف"
-                      className="rounded-full p-1.5 text-charcoal-400 transition-colors hover:bg-danger-soft hover:text-danger"
+                      className="rounded-full p-1.5 text-fg-soft transition-colors hover:bg-danger-soft hover:text-danger"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                   {item.kind === 'bundle' ? (
-                    <p className="text-[0.7rem] text-charcoal-400">
+                    <p className="text-[0.7rem] text-fg-soft">
                       {item.snapshot.contents.map((entry) => entry.name).join(' + ')}
                     </p>
                   ) : null}
@@ -100,7 +100,7 @@ export function CartPage() {
                       {line && line.discount > 0 ? (
                         <p className="num text-[0.7rem] text-green-700">خصم {formatPrice(line.discount)}</p>
                       ) : null}
-                      <p className="num text-sm font-bold text-ink-800">
+                      <p className="num text-sm font-bold text-fg">
                         {formatPrice((line?.total ?? item.snapshot.price * item.quantity))}
                       </p>
                     </div>
@@ -122,10 +122,10 @@ export function CartPage() {
           </div>
         </div>
 
-        <aside className="h-fit space-y-4 rounded-[1.5rem] border border-cream-200 bg-white p-5 lg:sticky lg:top-24">
-          <h2 className="text-base font-semibold text-ink-800">ملخص الطلب</h2>
+        <aside className="h-fit space-y-4 rounded-[1.5rem] border border-line bg-surface p-5 lg:sticky lg:top-24">
+          <h2 className="text-base font-semibold text-fg">ملخص الطلب</h2>
           <dl className="space-y-2 text-sm">
-            <div className="flex justify-between text-charcoal-500">
+            <div className="flex justify-between text-fg-muted">
               <dt>إجمالي المنتجات</dt>
               <dd className="num">{formatPrice(totals.itemsSubtotal)}</dd>
             </div>
@@ -141,7 +141,7 @@ export function CartPage() {
                 <dd className="num">{formatPrice(totals.bundleSavings)}</dd>
               </div>
             ) : null}
-            <div className="flex justify-between text-charcoal-500">
+            <div className="flex justify-between text-fg-muted">
               <dt>التوصيل</dt>
               <dd className="num">
                 {totals.deliveryFee === 0 ? 'مجاني' : formatPrice(totals.deliveryFee)}
@@ -153,7 +153,7 @@ export function CartPage() {
                 <dd className="num">-{formatPrice(totals.deliveryDiscount)}</dd>
               </div>
             ) : null}
-            <div className="flex justify-between border-t border-cream-200 pt-3 text-base font-bold text-ink-800">
+            <div className="flex justify-between border-t border-line pt-3 text-base font-bold text-fg">
               <dt>الإجمالي</dt>
               <dd className="num">{formatPrice(totals.total)}</dd>
             </div>
@@ -197,7 +197,7 @@ export function CartPage() {
               إتمام الطلب
             </Button>
           </Link>
-          <p className="text-center text-[0.68rem] leading-5 text-charcoal-400">
+          <p className="text-center text-[0.68rem] leading-5 text-fg-soft">
             التأكيد النهائي بيتم مع فريق أركان على واتساب.
           </p>
         </aside>

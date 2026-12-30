@@ -18,6 +18,7 @@ export const seedSettings: StoreSettings = {
   address: '٥٠ شارع مستشفى الهرم، متفرع من شارع الهرم وفيصل، أمام نادي الكوم الأخضر',
   announcement: 'توصيل مجاني للطلبات فوق ٦٠٠ جنيه — اطلب الآن عبر واتساب',
   announcementEnabled: true,
+  deliveryNote: 'توصيل لكل المحافظات — رسوم ثابتة ٧٥ جنيهًا، ومجانية للطلبات فوق ٦٠٠ جنيه.',
   theme: {
     charcoal: '#343E49',
     green: '#5BAA8B',

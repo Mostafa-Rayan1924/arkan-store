@@ -29,7 +29,7 @@ export function ContentAdminPage() {
     if (settings && !home) setHome(settings.home)
   }, [settings, home])
 
-  if (!home) return <p className="text-sm text-charcoal-400">جاري التحميل...</p>
+  if (!home) return <p className="text-sm text-fg-soft">جاري التحميل...</p>
 
   const save = async () => {
     await updateSettings.mutateAsync({ home })
@@ -40,15 +40,15 @@ export function ContentAdminPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink-800">محتوى الصفحة الرئيسية</h1>
-          <p className="text-xs text-charcoal-400">تحكمي في الأقسام والنصوص الظاهرة للعميل.</p>
+          <h1 className="text-xl font-bold text-fg">محتوى الصفحة الرئيسية</h1>
+          <p className="text-xs text-fg-soft">تحكمي في الأقسام والنصوص الظاهرة للعميل.</p>
         </div>
         <Button onClick={save}>حفظ</Button>
       </header>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="space-y-3 rounded-[1.5rem] border border-cream-200 bg-white p-4">
-          <h2 className="text-sm font-semibold text-ink-800">الهيرو</h2>
+        <section className="space-y-3 rounded-[1.5rem] border border-line bg-surface p-4">
+          <h2 className="text-sm font-semibold text-fg">الهيرو</h2>
           <Field label="العنوان">
             <Input value={home.heroTitle} onChange={(event) => setHome({ ...home, heroTitle: event.target.value })} />
           </Field>
@@ -63,8 +63,8 @@ export function ContentAdminPage() {
           </Field>
         </section>
 
-        <section className="space-y-3 rounded-[1.5rem] border border-cream-200 bg-white p-4">
-          <h2 className="text-sm font-semibold text-ink-800">قسم «عن أركان»</h2>
+        <section className="space-y-3 rounded-[1.5rem] border border-line bg-surface p-4">
+          <h2 className="text-sm font-semibold text-fg">قسم «عن أركان»</h2>
           <Field label="العنوان">
             <Input value={home.aboutTitle} onChange={(event) => setHome({ ...home, aboutTitle: event.target.value })} />
           </Field>
@@ -73,9 +73,9 @@ export function ContentAdminPage() {
           </Field>
         </section>
 
-        <section className="space-y-3 rounded-[1.5rem] border border-cream-200 bg-white p-4">
+        <section className="space-y-3 rounded-[1.5rem] border border-line bg-surface p-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-ink-800">مميزات التعامل</h2>
+            <h2 className="text-sm font-semibold text-fg">مميزات التعامل</h2>
             <Button
               size="sm"
               variant="outline"
@@ -95,7 +95,7 @@ export function ContentAdminPage() {
           </div>
           <div className="space-y-2">
             {home.featureItems.map((feature, index) => (
-              <div key={feature.id} className="space-y-1 rounded-2xl border border-cream-200 p-2">
+              <div key={feature.id} className="space-y-1 rounded-2xl border border-line p-2">
                 <div className="flex gap-2">
                   <Input
                     value={feature.title}
@@ -113,7 +113,7 @@ export function ContentAdminPage() {
                     onClick={() =>
                       setHome({ ...home, featureItems: home.featureItems.filter((_, itemIndex) => itemIndex !== index) })
                     }
-                    className="rounded-full p-2 text-charcoal-400 hover:bg-danger-soft hover:text-danger"
+                    className="rounded-full p-2 text-fg-soft hover:bg-danger-soft hover:text-danger"
                     aria-label="حذف"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -136,11 +136,11 @@ export function ContentAdminPage() {
           </div>
         </section>
 
-        <section className="space-y-3 rounded-[1.5rem] border border-cream-200 bg-white p-4">
-          <h2 className="text-sm font-semibold text-ink-800">أقسام الصفحة</h2>
+        <section className="space-y-3 rounded-[1.5rem] border border-line bg-surface p-4">
+          <h2 className="text-sm font-semibold text-fg">أقسام الصفحة</h2>
           <div className="grid grid-cols-2 gap-2">
             {(Object.keys(sectionLabels) as (keyof HomeContent['visibleSections'])[]).map((key) => (
-              <label key={key} className="flex items-center gap-2 text-xs text-charcoal-600">
+              <label key={key} className="flex items-center gap-2 text-xs text-fg-muted">
                 <input
                   type="checkbox"
                   checked={home.visibleSections[key]}

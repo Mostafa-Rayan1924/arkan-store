@@ -28,11 +28,11 @@ export function CartDrawer() {
       footer={
         items.length > 0 ? (
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-sm text-charcoal-500">
+            <div className="flex items-center justify-between text-sm text-fg-muted">
               <span>الإجمالي</span>
-              <span className="num text-lg font-bold text-ink-800">{formatPrice(totals.total)}</span>
+              <span className="num text-lg font-bold text-fg">{formatPrice(totals.total)}</span>
             </div>
-            <p className="text-[0.7rem] leading-5 text-charcoal-400">
+            <p className="text-[0.7rem] leading-5 text-fg-soft">
               التوصيل {totals.deliveryFee === 0 ? 'مجاني' : formatPrice(totals.deliveryFee)} — يُعاد تأكيد الطلب عبر واتساب.
             </p>
             <div className="flex gap-2">
@@ -79,7 +79,7 @@ export function CartDrawer() {
       ) : (
         <ul className="space-y-4">
           {items.map((item) => (
-            <li key={item.id} className="flex gap-3 rounded-2xl border border-cream-200 bg-white p-3">
+            <li key={item.id} className="flex gap-3 rounded-2xl border border-line bg-surface p-3">
               <ProductImage
                 src={item.snapshot.image}
                 alt={item.snapshot.name}
@@ -89,12 +89,12 @@ export function CartDrawer() {
                 <Link
                   to={item.kind === 'bundle' ? `/bundles/${item.snapshot.slug}` : `/products/${item.snapshot.slug}`}
                   onClick={() => setOpen(false)}
-                  className="line-clamp-2 text-sm font-semibold text-ink-800 hover:text-green-700"
+                  className="line-clamp-2 text-sm font-semibold text-fg hover:text-green-700"
                 >
                   {itemLabel(item)}
                 </Link>
                 {item.kind === 'bundle' ? (
-                  <p className="text-[0.7rem] text-charcoal-400">
+                  <p className="text-[0.7rem] text-fg-soft">
                     {item.snapshot.contents.length} منتجات داخل الباقة
                   </p>
                 ) : null}
@@ -104,7 +104,7 @@ export function CartDrawer() {
                     value={item.quantity}
                     onChange={(next) => setQuantity(item.id, next)}
                   />
-                  <span className="num text-sm font-bold text-ink-800">
+                  <span className="num text-sm font-bold text-fg">
                     {formatPrice(item.snapshot.price * item.quantity)}
                   </span>
                 </div>
@@ -112,7 +112,7 @@ export function CartDrawer() {
               <button
                 onClick={() => removeItem(item.id)}
                 aria-label="حذف"
-                className="self-start rounded-full p-1.5 text-charcoal-400 transition-colors hover:bg-danger-soft hover:text-danger"
+                className="self-start rounded-full p-1.5 text-fg-soft transition-colors hover:bg-danger-soft hover:text-danger"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

@@ -18,27 +18,27 @@ export function QuantityStepper({
 }) {
   const buttonSize = size === 'sm' ? 'h-8 w-8' : 'h-10 w-10'
   return (
-    <div className="inline-flex items-center gap-1 rounded-full border border-charcoal/15 bg-white p-1">
+    <div className="inline-flex items-center gap-1 rounded-full border border-line bg-surface p-1">
       <button
         type="button"
         aria-label="تقليل الكمية"
         disabled={disabled || value <= min}
         onClick={() => onChange(Math.max(min, value - 1))}
         className={cn(
-          'inline-flex items-center justify-center rounded-full text-charcoal transition-colors hover:bg-cream-200 disabled:opacity-40',
+          'inline-flex items-center justify-center rounded-full text-fg transition-colors hover:bg-surface-2 disabled:opacity-40',
           buttonSize,
         )}
       >
         <Minus className="h-4 w-4" />
       </button>
-      <span className="num min-w-8 text-center text-sm font-semibold text-ink-800">{value}</span>
+      <span className="num min-w-8 text-center text-sm font-semibold text-fg">{value}</span>
       <button
         type="button"
         aria-label="زيادة الكمية"
         disabled={disabled || value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
         className={cn(
-          'inline-flex items-center justify-center rounded-full text-charcoal transition-colors hover:bg-cream-200 disabled:opacity-40',
+          'inline-flex items-center justify-center rounded-full text-fg transition-colors hover:bg-surface-2 disabled:opacity-40',
           buttonSize,
         )}
       >
