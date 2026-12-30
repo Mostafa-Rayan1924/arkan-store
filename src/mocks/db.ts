@@ -1,9 +1,8 @@
-import type { Bundle, Category, Offer, Order, Product, StoreSettings } from '@/types'
+import type {Bundle,Category,Offer,Product,StoreSettings} from '@/types'
 import { seedCategories } from './data/categories'
 import { seedProducts } from './data/products'
 import { seedBundles } from './data/bundles'
 import { seedOffers } from './data/offers'
-import { seedOrders } from './data/orders'
 import { seedSettings } from './data/settings'
 import { bundleOriginalTotal, findVariant } from '@/features/bundles/lib'
 import type { Need, ProductReview } from '@/types'
@@ -15,7 +14,6 @@ export interface MockDb {
   categories: Category[]
   bundles: Bundle[]
   offers: Offer[]
-  orders: Order[]
   settings: StoreSettings
 }
 
@@ -87,7 +85,6 @@ function freshDb(): MockDb {
     categories,
     bundles: hydrateBundles(clone(seedBundles), products),
     offers: clone(seedOffers),
-    orders: clone(seedOrders),
     settings: clone(seedSettings),
   }
 }

@@ -2,7 +2,7 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { useAnalytics } from '@/hooks/queries'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { StatCard } from '@/components/ui/StatCard'
-import { formatNumber, formatPrice } from '@/lib/format'
+import { formatNumber } from '@/lib/format'
 
 export function AnalyticsAdminPage() {
   const { data: analytics } = useAnalytics()
@@ -19,7 +19,6 @@ export function AnalyticsAdminPage() {
         <StatCard label="زيارات" value={formatNumber(analytics?.visits ?? 0)} tone="green" />
         <StatCard label="مشاهدة منتجات" value={formatNumber(analytics?.productViews ?? 0)} />
         <StatCard label="ضغطات واتساب" value={formatNumber(analytics?.whatsappClicks ?? 0)} tone="gold" />
-        <StatCard label="مبيعات (تجريبي)" value={formatPrice(analytics?.revenue ?? 0)} tone="dark" />
       </div>
 
       <section className="rounded-[1.5rem] border border-line bg-surface p-4">
@@ -38,10 +37,9 @@ export function AnalyticsAdminPage() {
         </div>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-2">
         {[
           { title: 'الأكثر مشاهدة', rows: (analytics?.topViewed ?? []).map((item) => [item.name, formatNumber(item.views)]) },
-          { title: 'الأكثر طلبًا', rows: (analytics?.topOrdered ?? []).map((item) => [item.name, formatNumber(item.orders)]) },
           { title: 'أكثر الأقسام زيارة', rows: (analytics?.topCategories ?? []).map((item) => [item.name, formatNumber(item.visits)]) },
         ].map((block) => (
           <section key={block.title} className="rounded-[1.5rem] border border-line bg-surface p-4">

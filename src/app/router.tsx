@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { Navigate, createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { StoreLayout } from '@/components/layout/StoreLayout'
 import { DashboardLayout } from '@/components/layout/DashboardLayout'
 import { HomePage } from '@/features/home/HomePage'
@@ -18,7 +18,6 @@ import { ProductEditorPage } from '@/features/dashboard/ProductEditorPage'
 import { CategoriesAdminPage } from '@/features/dashboard/CategoriesAdminPage'
 import { BundlesAdminPage } from '@/features/dashboard/BundlesAdminPage'
 import { OffersAdminPage } from '@/features/dashboard/OffersAdminPage'
-import { OrdersAdminPage } from '@/features/dashboard/OrdersAdminPage'
 import { SettingsAdminPage } from '@/features/dashboard/SettingsAdminPage'
 import { ContentAdminPage } from '@/features/dashboard/ContentAdminPage'
 import { AnalyticsAdminPage } from '@/features/dashboard/AnalyticsAdminPage'
@@ -52,7 +51,7 @@ const router = createBrowserRouter([
       { path: 'categories', element: <CategoriesAdminPage /> },
       { path: 'bundles', element: <BundlesAdminPage /> },
       { path: 'offers', element: <OffersAdminPage /> },
-      { path: 'orders', element: <OrdersAdminPage /> },
+      { path: 'orders', element: <Navigate to="/dashboard" replace /> },
       { path: 'content', element: <ContentAdminPage /> },
       { path: 'analytics', element: <AnalyticsAdminPage /> },
       { path: 'settings', element: <SettingsAdminPage /> },

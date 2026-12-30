@@ -1,10 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import type { Bundle, Category, Offer, Order, OrderStatus, Product, StoreSettings } from '@/types'
+import type { Bundle, Category, Offer, Product, StoreSettings } from '@/types'
 import { productsService, type ProductQuery } from '@/services/productsService'
 import { categoriesService } from '@/services/categoriesService'
 import { bundlesService } from '@/services/bundlesService'
 import { offersService } from '@/services/offersService'
-import { ordersService } from '@/services/ordersService'
 import { settingsService } from '@/services/settingsService'
 import { analyticsService } from '@/services/analyticsService'
 
@@ -15,7 +14,6 @@ export const queryKeys = {
   product: (slug: string) => ['product', slug] as const,
   bundles: (includeInactive: boolean) => ['bundles', includeInactive] as const,
   offers: (includeInactive: boolean) => ['offers', includeInactive] as const,
-  orders: ['orders'] as const,
   analytics: ['analytics'] as const,
 }
 
@@ -53,9 +51,6 @@ export function useOffers(includeInactive = false) {
   })
 }
 
-export function useOrders() {
-  return useQuery({ queryKey: queryKeys.orders, queryFn: () => ordersService.getAll() })
-}
 
 export function useAnalytics() {
   return useQuery({ queryKey: queryKeys.analytics, queryFn: () => analyticsService.getSummary() })
@@ -162,28 +157,6 @@ export function useDeleteOffer() {
   return useMutation({
     mutationFn: (id: string) => offersService.remove(id),
     onSuccess: () => void client.invalidateQueries({ queryKey: ['offers'] }),
-  })
-}
-
-export function useUpdateOrderStatus() {
-  const client = useQueryClient()
-  return useMutation({
-    mutationFn: ({ id, status }: { id: string; status: OrderStatus }) => ordersService.updateStatus(id, status),
-    onSuccess: () => {
-      void client.invalidateQueries({ queryKey: ['orders'] })
-      void client.invalidateQueries({ queryKey: ['analytics'] })
-    },
-  })
-}
-
-export function useCreateOrder() {
-  const client = useQueryClient()
-  return useMutation({
-    mutationFn: (input: Omit<Order, 'id' | 'number' | 'createdAt' | 'updatedAt'>) => ordersService.create(input),
-    onSuccess: () => {
-      void client.invalidateQueries({ queryKey: ['orders'] })
-      void client.invalidateQueries({ queryKey: ['analytics'] })
-    },
   })
 }
 

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
+import { SlugHint } from '@/components/ui/SlugHint'
 import {
   useCategories,
   useCreateProduct,
@@ -223,6 +224,7 @@ export function ProductEditorPage() {
           <Field label="اسم المنتج" required>
             <Input value={name} onChange={(event) => setName(event.target.value)} placeholder="مثال: بادي لوشن كانز ٣٠٠ جم" />
           </Field>
+          <SlugHint className="mb-1" />
           <Field label="الرابط (slug)" hint="اتركيه فاضي لتوليده من الاسم">
             <Input value={slug} onChange={(event) => setSlug(event.target.value)} placeholder="body-lotion-can" dir="ltr" />
           </Field>

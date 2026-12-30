@@ -1,19 +1,16 @@
 import { Link } from 'react-router-dom'
-import { Boxes, Gift, Package, Percent, TrendingUp } from 'lucide-react'
+import { Boxes, Gift, Package, Percent } from 'lucide-react'
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { useAnalytics, useBundles, useCategories, useOffers, useOrders, useProducts } from '@/hooks/queries'
+import { useAnalytics, useBundles, useCategories, useOffers, useProducts } from '@/hooks/queries'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { StatCard } from '@/components/ui/StatCard'
-import { Badge } from '@/components/ui/Badge'
-import { formatDateTime, formatNumber, formatPrice } from '@/lib/format'
-import { orderStatusLabel, orderStatusTone } from './statuses'
+import { formatNumber } from '@/lib/format'
 
 export function OverviewPage() {
   const { data: products = [] } = useProducts({ includeInactive: true })
   const { data: categories = [] } = useCategories()
   const { data: bundles = [] } = useBundles(true)
   const { data: offers = [] } = useOffers(true)
-  const { data: orders = [] } = useOrders()
   const { data: analytics } = useAnalytics()
   useDocumentTitle('نظرة عامة | لوحة تحكم أركان')
 
@@ -37,8 +34,6 @@ export function OverviewPage() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="الطلبات التجريبية" value={formatNumber(orders.length)} tone="dark" icon={<Boxes className="h-4 w-4" />} />
-        <StatCard label="إجمالي المبيعات (تجريبي)" value={formatPrice(analytics?.revenue ?? 0)} tone="green" icon={<TrendingUp className="h-4 w-4" />} />
         <StatCard label="زيارات (١٤ يوم)" value={formatNumber(analytics?.visits ?? 0)} tone="gold" />
         <StatCard label="ضغطات واتساب" value={formatNumber(analytics?.whatsappClicks ?? 0)} />
       </div>
@@ -84,41 +79,6 @@ export function OverviewPage() {
         </section>
       </div>
 
-      <section className="rounded-[1.5rem] border border-line bg-surface p-4">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-fg">أحدث الطلبات</h2>
-          <Link to="/dashboard/orders" className="text-xs text-green-700 hover:underline">كل الطلبات ←</Link>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] text-right text-xs">
-            <thead className="text-fg-soft">
-              <tr>
-                <th className="pb-2 font-medium">رقم الطلب</th>
-                <th className="pb-2 font-medium">العميل</th>
-                <th className="pb-2 font-medium">التاريخ</th>
-                <th className="pb-2 font-medium">الإجمالي</th>
-                <th className="pb-2 font-medium">الحالة</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {orders.slice(0, 5).map((order) => (
-                <tr key={order.id}>
-                  <td className="num py-2 font-semibold text-fg">{order.number}</td>
-                  <td className="py-2 text-fg-muted">{order.customer.name}</td>
-                  <td className="py-2 text-fg-soft">{formatDateTime(order.createdAt)}</td>
-                  <td className="num py-2 text-fg-muted">{formatPrice(order.totals.total)}</td>
-                  <td className="py-2">
-                    <Badge tone={orderStatusTone(order.status)}>{orderStatusLabel(order.status)}</Badge>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3 text-[0.65rem] text-fg-soft">
-          الطلبات التجريبية لا تأتي تلقائيًا من واتساب؛ تُضاف كنماذج لعرض تجربة الإدارة.
-        </p>
-      </section>
     </div>
   )
 }

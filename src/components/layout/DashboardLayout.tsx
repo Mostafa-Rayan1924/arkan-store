@@ -1,20 +1,5 @@
 import { NavLink, Outlet, Navigate, useNavigate } from 'react-router-dom'
-import {
-  BarChart3,
-  Moon,
-  Sun,
-  Boxes,
-  FolderTree,
-  Gift,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  Package,
-  Percent,
-  Settings,
-  Store,
-  X,
-} from 'lucide-react'
+import {BarChart3,Moon,Sun,FolderTree,Gift,LayoutDashboard,LogOut,Menu,Package,Percent,Settings,Store,X} from 'lucide-react'
 import { useState } from 'react'
 import { useAuthStore } from '@/stores/authStore'
 import { useThemeStore } from '@/stores/themeStore'
@@ -26,7 +11,6 @@ const links = [
   { to: '/dashboard/categories', label: 'الأقسام', icon: FolderTree },
   { to: '/dashboard/bundles', label: 'الباقات', icon: Gift },
   { to: '/dashboard/offers', label: 'العروض', icon: Percent },
-  { to: '/dashboard/orders', label: 'الطلبات', icon: Boxes },
   { to: '/dashboard/content', label: 'محتوى الصفحة', icon: Store },
   { to: '/dashboard/analytics', label: 'التحليلات', icon: BarChart3 },
   { to: '/dashboard/settings', label: 'الإعدادات', icon: Settings },

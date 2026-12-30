@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
+import { SlugHint } from '@/components/ui/SlugHint'
 import { useCategories, useCreateCategory, useDeleteCategory, useUpdateCategory } from '@/hooks/queries'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Button } from '@/components/ui/Button'
@@ -80,7 +81,12 @@ export function CategoriesAdminPage() {
           <thead className="bg-surface-2/70 text-fg-muted">
             <tr>
               <th className="p-3 font-medium">القسم</th>
-              <th className="p-3 font-medium">الرابط</th>
+              <th className="p-3 font-medium">
+                الرابط
+                <span className="mt-0.5 block text-[0.6rem] font-normal leading-4 text-fg-soft">
+                  بيكمّل عنوان الصفحة، إنجليزي بدون مسافات، وما يتغيّرش بعد النشر
+                </span>
+              </th>
               <th className="p-3 font-medium">الترتيب</th>
               <th className="p-3 font-medium">الظهور</th>
               <th className="p-3 font-medium">إجراءات</th>
@@ -140,9 +146,12 @@ export function CategoriesAdminPage() {
           <Field label="اسم القسم" required>
             <Input value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} />
           </Field>
-          <Field label="الرابط" hint="اختياري">
-            <Input value={draft.slug} onChange={(event) => setDraft({ ...draft, slug: event.target.value })} dir="ltr" />
-          </Field>
+          <div className="space-y-1">
+            <Field label="الرابط" hint="اختياري">
+              <Input value={draft.slug} onChange={(event) => setDraft({ ...draft, slug: event.target.value })} dir="ltr" />
+            </Field>
+            <SlugHint />
+          </div>
           <Field label="وصف">
             <Textarea value={draft.description} onChange={(event) => setDraft({ ...draft, description: event.target.value })} />
           </Field>

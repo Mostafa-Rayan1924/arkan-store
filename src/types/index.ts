@@ -330,10 +330,7 @@ export interface AnalyticsSummary {
   visits: number;
   productViews: number;
   whatsappClicks: number;
-  orders: number;
-  revenue: number;
   topViewed: { productId: ID; name: string; views: number }[];
-  topOrdered: { productId: ID; name: string; orders: number }[];
   topCategories: { categoryId: ID; name: string; visits: number }[];
   series: AnalyticsPoint[];
 }
