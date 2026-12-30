@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { cn } from '@/lib/cn'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowLeft,
   BadgeCheck,
@@ -14,6 +14,11 @@ import {
 } from 'lucide-react'
 import { useBundles, useCategories, useOffers, useProducts, useSettings } from '@/hooks/queries'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
+import { Reveal } from '@/components/motion/Reveal'
+import { Counter } from '@/components/motion/Counter'
+import { CategoryCard } from './components/CategoryCard'
+import { BestSellersCarousel } from './components/BestSellersCarousel'
+import { ReviewsMarquee } from './components/ReviewsMarquee'
 import { Button } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { ProductCard } from '@/features/products/ProductCard'
@@ -23,6 +28,7 @@ import { Rating } from '@/components/ui/Rating'
 import { formatPrice } from '@/lib/format'
 import { buildWhatsappLink } from '@/lib/whatsapp'
 import { bestPrice } from '@/features/products/lib'
+import { useRef } from 'react'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
@@ -56,16 +62,22 @@ export function HomePage() {
   const whatsappLink = settings
     ? buildWhatsappLink(settings.whatsappNumber, 'مرحبًا أركان، عايزة أستفسر عن المنتجات.')
     : null
+  const categoryImage = (categoryId: string) =>
+    all.find((product) => product.categoryId === categoryId && product.images[0])?.images[0] ?? all[0]?.images[0]
+  const heroRef = useRef<HTMLDivElement>(null)
+  const heroScroll = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
+  const heroParallax = useTransform(heroScroll.scrollYProgress, [0, 1], [0, -36])
+  const reducedMotion = useReducedMotion()
   const heroProduct = all.find((product) => product.id === 'prd-body-lotion') ?? featured[0]
   const secondProduct = all.find((product) => product.id === 'prd-shaan-gel') ?? featured[1]
 
   return (
     <div className="pb-10">
       {/* ------------------------------- hero ------------------------------- */}
-      <section className="relative overflow-hidden border-b border-line bg-cream dark:bg-[#131A1F]">
+      <section ref={heroRef} className="relative overflow-hidden border-b border-line bg-cream dark:bg-[#131A1F]">
         <div className="organic-glow absolute inset-0 opacity-90 dark:opacity-40" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent dark:from-[#12181D]" />
-        <div className="container-page relative grid items-center gap-10 py-10 md:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
+        <div className="container-page relative grid items-center gap-7 py-7 md:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
           <div>
             <motion.span
               variants={fadeUp}
@@ -140,7 +152,7 @@ export function HomePage() {
               initial="hidden"
               animate="show"
               custom={0.32}
-              className="mt-8 grid max-w-lg grid-cols-3 gap-3"
+              className="mt-6 grid max-w-lg grid-cols-3 gap-2.5 sm:mt-8 sm:gap-3"
             >
               {[
                 { label: 'قسم', value: categories.length },
@@ -148,7 +160,9 @@ export function HomePage() {
                 { label: 'تقييم العملاء', value: ratingAverage },
               ].map((stat) => (
                 <div key={stat.label} className="rounded-2xl border border-line bg-surface/70 px-3 py-3 text-center">
-                  <dd className="num font-display text-xl font-extrabold text-fg">{stat.value}</dd>
+                  <dd className="num font-display text-xl font-extrabold text-fg">
+                    <Counter value={stat.value} decimals={Number.isInteger(stat.value) ? 0 : 1} />
+                  </dd>
                   <dt className="mt-0.5 text-[0.66rem] text-fg-muted">{stat.label}</dt>
                 </div>
               ))}
@@ -157,6 +171,7 @@ export function HomePage() {
 
           {/* composed visual: real client photos on a calm stage */}
           <motion.div
+            style={reducedMotion ? undefined : { y: heroParallax }}
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -210,7 +225,7 @@ export function HomePage() {
       </section>
 
       {/* --------------------------- delivery strip --------------------------- */}
-      <section className="container-page -mt-6 md:-mt-8">
+      <section className="container-page hidden sm:block md:-mt-8">
         <div className="grid gap-2 rounded-[1.6rem] border border-line bg-surface p-3 shadow-soft sm:grid-cols-2 lg:grid-cols-4">
           {[
             { icon: Truck, title: 'توصيل لكل المحافظات', body: 'رسوم ثابتة ٧٥ جنيهًا على كل الطلبات.' },
@@ -233,7 +248,7 @@ export function HomePage() {
 
       {/* ------------------------------ categories ------------------------------ */}
       {visible?.categories !== false ? (
-        <section className="container-page mt-14 md:mt-16">
+        <Reveal as="section" className="container-page mt-10 md:mt-16">
           <SectionHeading
             eyebrow="الأقسام"
             title="ابدئي من اللي محتاجاه"
@@ -244,32 +259,25 @@ export function HomePage() {
               </Link>
             }
           />
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {categories
               .filter((category) => category.isVisible)
-              .map((category) => (
-                <Link
+              .map((category, index) => (
+                <CategoryCard
                   key={category.id}
-                  to={`/products?category=${category.slug}`}
-                  className="group relative overflow-hidden rounded-[1.4rem] border border-line bg-surface p-4 transition-all hover:-translate-y-1 hover:border-green-500/40 hover:shadow-soft"
-                >
-                  <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-green-500 to-gold-500 opacity-0 transition-opacity group-hover:opacity-100" />
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-cream text-green-700 dark:bg-surface-2 dark:text-green-300">
-                    <Leaf className="h-5 w-5" />
-                  </span>
-                  <p className="mt-3 text-[0.82rem] font-bold text-fg">{category.name}</p>
-                  <p className="num mt-0.5 text-[0.66rem] text-fg-soft">
-                    {all.filter((product) => product.categoryId === category.id).length} منتج
-                  </p>
-                </Link>
+                  category={category}
+                  index={index}
+                  count={all.filter((product) => product.categoryId === category.id).length}
+                  image={categoryImage(category.id)}
+                />
               ))}
           </div>
-        </section>
+        </Reveal>
       ) : null}
 
       {/* ----------------------------- best sellers ----------------------------- */}
       {visible?.bestSellers !== false && bestSellers.length > 0 ? (
-        <section className="container-page mt-16">
+        <Reveal as="section" className="container-page mt-10 md:mt-16">
           <SectionHeading
             eyebrow="الأكثر مبيعًا"
             title="اللي الكل بيطلبه"
@@ -280,22 +288,15 @@ export function HomePage() {
               </Link>
             }
           />
-          <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {bestSellers.map((product, index) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                rank={index + 1}
-                categoryName={categoryOf(product.categoryId)?.name}
-              />
-            ))}
+          <div className="mt-5">
+            <BestSellersCarousel products={bestSellers} categoryName={(id) => categoryOf(id)?.name} />
           </div>
-        </section>
+        </Reveal>
       ) : null}
 
       {/* ------------------------------- featured ------------------------------- */}
       {visible?.featured !== false ? (
-        <section className="container-page mt-16">
+        <Reveal as="section" className="container-page mt-10 md:mt-16">
           <SectionHeading eyebrow="مختارة لك" title="منتجات مميزة" description="ترشيحات فريق أركان للبداية." />
           <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {loadingFeatured
@@ -304,12 +305,12 @@ export function HomePage() {
                   <ProductCard key={product.id} product={product} categoryName={categoryOf(product.categoryId)?.name} />
                 ))}
           </div>
-        </section>
+        </Reveal>
       ) : null}
 
       {/* -------------------------------- bundles -------------------------------- */}
       {visible?.bundles !== false && bundles.length > 0 ? (
-        <section className="mt-16 border-y border-line bg-cream py-14 dark:bg-[#141B21]">
+        <section className="mt-10 border-y border-line bg-cream py-10 dark:bg-[#141B21] md:mt-16 md:py-14">
           <div className="container-page">
             <SectionHeading
               eyebrow="باقات موفرة"
@@ -321,7 +322,7 @@ export function HomePage() {
                 </Link>
               }
             />
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {bundles.slice(0, 4).map((bundle) => (
                 <BundleCard key={bundle.id} bundle={bundle} products={all} />
               ))}
@@ -332,7 +333,7 @@ export function HomePage() {
 
       {/* -------------------------------- offers -------------------------------- */}
       {visible?.offers !== false && offers.length > 0 ? (
-        <section className="container-page mt-16">
+        <Reveal as="section" className="container-page mt-10 md:mt-16">
           <div className="relative overflow-hidden rounded-[2rem] bg-charcoal text-cream">
             <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_15%_20%,#5BAA8B_0,transparent_45%),radial-gradient(circle_at_85%_80%,#B6803B_0,transparent_45%)]" />
             <div className="relative grid gap-6 p-7 md:grid-cols-[1.15fr_1fr] md:items-center md:p-10">
@@ -363,12 +364,12 @@ export function HomePage() {
               </ul>
             </div>
           </div>
-        </section>
+        </Reveal>
       ) : null}
 
       {/* ------------------------------ reviews ------------------------------ */}
       {visible?.testimonials !== false ? (
-        <section className="container-page mt-16">
+        <Reveal as="section" className="container-page mt-10 md:mt-16">
           <SectionHeading
             eyebrow="آراء العملاء"
             title="تقييمات العميلات"
@@ -376,11 +377,11 @@ export function HomePage() {
           />
           <div className="mt-6 grid gap-4 lg:grid-cols-[0.8fr_1.6fr]">
             <div className="flex flex-col justify-center gap-2 rounded-[1.6rem] border border-line bg-surface p-6 text-center">
-              <p className="num font-display text-4xl font-extrabold text-fg">{ratingAverage}</p>
+              <p className="num font-display text-4xl font-extrabold text-fg"><Counter value={ratingAverage} decimals={1} /></p>
               <div className="flex justify-center">
                 <Rating value={ratingAverage} showValue={false} size="md" />
               </div>
-              <p className="num text-[0.72rem] text-fg-muted">من {reviewTotal}+ تقييم</p>
+              <p className="num text-[0.72rem] text-fg-muted">من <Counter value={reviewTotal} />+ تقييم</p>
               <div className="mt-3 space-y-1.5">
                 {[5, 4, 3].map((stars, index) => (
                   <div key={stars} className="flex items-center gap-2">
@@ -392,28 +393,25 @@ export function HomePage() {
                 ))}
               </div>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
-              {reviews.map((review) => (
-                <figure key={review.id} className="flex flex-col gap-2 rounded-[1.4rem] border border-line bg-surface p-4">
-                  <div className="flex items-center justify-between">
-                    <Rating value={review.rating} showValue={false} />
-                    {review.verified ? <BadgeCheck className="h-4 w-4 text-green-600" /> : null}
-                  </div>
-                  <blockquote className="text-[0.78rem] leading-6 text-fg-muted">«{review.body}»</blockquote>
-                  <figcaption className="mt-auto text-[0.68rem] font-semibold text-fg">
-                    {review.author}
-                    <span className="font-normal text-fg-soft"> · {review.product.name}</span>
-                  </figcaption>
-                </figure>
-              ))}
+            <div className="min-w-0">
+              <ReviewsMarquee
+                reviews={reviews.map((review) => ({
+                  id: review.id,
+                  rating: review.rating,
+                  body: review.body,
+                  author: review.author,
+                  verified: review.verified,
+                  productName: review.product.name,
+                }))}
+              />
             </div>
           </div>
-        </section>
+        </Reveal>
       ) : null}
 
       {/* -------------------------------- about -------------------------------- */}
       {visible?.about !== false ? (
-        <section className="container-page mt-16">
+        <Reveal as="section" className="container-page mt-10 md:mt-16">
           <div className="grid items-center gap-8 rounded-[2rem] border border-line bg-surface p-5 md:grid-cols-2 md:p-8">
             <div className="space-y-4">
               <SectionHeading eyebrow="حكايتنا" title={settings?.home.aboutTitle ?? 'عن أركان'} />
@@ -434,12 +432,12 @@ export function HomePage() {
               <img src="/products/instagram/DhfcdzehxWZ.jpg" alt="فرع أركان" className="mt-5 h-44 w-full rounded-[1.3rem] object-cover" loading="lazy" />
             </div>
           </div>
-        </section>
+        </Reveal>
       ) : null}
 
       {/* ------------------------------- contact ------------------------------- */}
       {visible?.contact !== false ? (
-        <section className="container-page mt-16">
+        <Reveal as="section" className="container-page mt-10 md:mt-16">
           <div className="overflow-hidden rounded-[2rem] border border-green-700/20 bg-green-700 dark:border-green-500/20 dark:bg-[#1B3A2F]">
             <div className="grid items-center gap-6 p-7 md:grid-cols-[1.4fr_1fr] md:p-10">
               <div>
@@ -473,7 +471,7 @@ export function HomePage() {
               </div>
             </div>
           </div>
-        </section>
+        </Reveal>
       ) : null}
     </div>
   )

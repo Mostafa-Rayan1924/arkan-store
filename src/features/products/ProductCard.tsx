@@ -8,8 +8,8 @@ import { Rating } from '@/components/ui/Rating'
 import { formatPrice } from '@/lib/format'
 import { bestPrice, discountPercent, hasAvailableVariant, isPriceOnRequest, priceRange } from './lib'
 import { useCartStore } from '@/stores/cartStore'
-import { useUiStore } from '@/stores/uiStore'
 import { cn } from '@/lib/cn'
+import { flyToCart } from '@/components/layout/FlyToCart'
 
 export function ProductCard({
   product,
@@ -27,7 +27,6 @@ export function ProductCard({
   const discount = discountPercent(product)
   const hasRange = range.max > range.min
   const addProduct = useCartStore((state) => state.addProduct)
-  const setCartOpen = useUiStore((state) => state.setCartOpen)
   const singleVariant = product.variants.length === 1 ? product.variants[0] : undefined
 
   const quickAdd = (event: React.MouseEvent) => {
@@ -36,8 +35,8 @@ export function ProductCard({
       window.location.href = `/products/${product.slug}`
       return
     }
+    flyToCart({ x: event.clientX, y: event.clientY })
     addProduct(product, singleVariant, 1)
-    setCartOpen(true)
     toast.success('تمت الإضافة للسلة')
   }
 
@@ -45,11 +44,11 @@ export function ProductCard({
     <Link
       to={`/products/${product.slug}`}
       className={cn(
-        'group relative flex flex-col overflow-hidden rounded-[1.6rem] border border-line bg-surface transition-all duration-300',
+        'group relative flex h-full flex-col rounded-[1.6rem] border border-line bg-surface transition-all duration-300',
         'hover:-translate-y-1 hover:border-green-500/40 hover:shadow-soft',
       )}
     >
-      <div className="relative">
+      <div className="relative overflow-hidden rounded-t-[1.6rem]">
         <ProductImage
           src={product.images[0]}
           alt={product.name}
@@ -81,26 +80,26 @@ export function ProductCard({
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 p-4">
+      <div className="flex flex-1 flex-col gap-1.5 p-3.5">
         <div className="flex items-center justify-between gap-2">
           {categoryName ? (
             <span className="text-[0.66rem] font-semibold tracking-wide text-gold-700 dark:text-gold-400">{categoryName}</span>
           ) : null}
           {product.rating > 0 ? <Rating value={product.rating} count={product.reviewCount} /> : null}
         </div>
-        <h3 className="line-clamp-2 text-[0.95rem] font-bold leading-6 text-fg group-hover:text-green-700 dark:group-hover:text-green-400">
+        <h3 className="line-clamp-2 min-h-[2.6rem] text-[0.9rem] font-bold leading-5 text-fg group-hover:text-green-700 dark:group-hover:text-green-400">
           {product.name}
         </h3>
-        <div className="mt-auto flex items-end justify-between gap-2 pt-1">
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-1 pb-1 pt-1.5">
           {onRequest ? (
             <span className="text-[0.8rem] font-semibold text-fg-soft">السعر عند التواصل</span>
           ) : (
             <div className="flex flex-col">
               {hasRange ? <span className="text-[0.62rem] text-fg-soft">يبدأ من</span> : null}
-              <div className="flex items-baseline gap-1.5">
-                <span className="num text-[1.02rem] font-extrabold text-fg">{formatPrice(price)}</span>
+              <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                <span className="num whitespace-nowrap text-[1rem] font-extrabold text-fg">{formatPrice(price)}</span>
                 {discount && product.variants[0]?.compareAtPrice ? (
-                  <span className="num text-[0.72rem] text-fg-soft line-through">
+                  <span className="num whitespace-nowrap text-[0.68rem] text-fg-soft line-through">
                     {formatPrice(product.variants[0].compareAtPrice)}
                   </span>
                 ) : null}

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, Moon, Phone, ShoppingBag, Sun, X } from 'lucide-react'
 import { useSettings } from '@/hooks/queries'
@@ -17,6 +17,7 @@ const links = [
 ]
 
 export function Header() {
+  const [condensed, setCondensed] = useState(false)
   const { data: settings } = useSettings()
   const items = useCartStore((state) => state.items)
   const setCartOpen = useUiStore((state) => state.setCartOpen)
@@ -26,6 +27,13 @@ export function Header() {
   const toggleTheme = useThemeStore((state) => state.toggle)
   const count = cartCount(items)
   const [announcementClosed, setAnnouncementClosed] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setCondensed(window.scrollY > 28)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
     <>
@@ -45,19 +53,34 @@ export function Header() {
         </div>
       ) : null}
 
-      <header className="sticky top-0 z-40 border-b border-line/80 bg-bg/85 backdrop-blur-xl">
-        <div className="container-page flex h-16 items-center justify-between gap-3 md:h-[4.75rem]">
+      <header
+        className={cn(
+          'sticky top-0 z-40 border-b border-line/80 bg-bg/85 backdrop-blur-xl transition-[box-shadow,background-color] duration-300',
+          condensed ? 'shadow-[0_10px_30px_-24px_rgba(20,30,25,0.55)]' : '',
+        )}
+      >
+        <div
+          className={cn(
+            'container-page flex items-center justify-between gap-2 transition-[height] duration-300 sm:gap-3',
+            condensed ? 'h-14 md:h-16' : 'h-16 md:h-[4.75rem]',
+          )}
+        >
           <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={settings?.storeName ?? 'أركان'}>
             <img
               src="/logo-mark.png"
               alt={settings?.storeName ?? 'أركان'}
               width={48}
               height={48}
-              className="h-11 w-11 object-contain drop-shadow-sm md:h-12 md:w-12"
+              className={cn(
+                'shrink-0 object-contain drop-shadow-sm transition-all duration-300',
+                condensed ? 'h-9 w-9 sm:h-10 sm:w-10' : 'h-9 w-9 sm:h-11 sm:w-11 md:h-12 md:w-12',
+              )}
             />
-            <span className="hidden flex-col leading-tight sm:flex">
-              <span className="font-display text-[1.05rem] font-extrabold text-fg">{settings?.storeName ?? 'أركان'}</span>
-              <span className="text-[0.58rem] tracking-[0.22em] text-gold-700 dark:text-gold-400">
+            <span className="flex min-w-0 flex-col leading-tight">
+              <span className="truncate font-display text-[1rem] font-extrabold text-fg sm:text-[1.05rem]">
+                {settings?.storeName ?? 'أركان'}
+              </span>
+              <span className="hidden whitespace-nowrap text-[0.58rem] tracking-[0.18em] text-gold-700 dark:text-gold-400 min-[480px]:block">
                 {settings?.tagline ?? 'Natural, Organic, Pure'}
               </span>
             </span>
@@ -83,7 +106,7 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             {settings?.contactPhone ? (
               <a
                 href={`tel:${settings.contactPhone}`}
@@ -96,13 +119,13 @@ export function Header() {
             <button
               onClick={toggleTheme}
               aria-label={mode === 'dark' ? 'الوضع الفاتح' : 'الوضع الليلي'}
-              className="grid h-10 w-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-green-600 hover:text-green-700"
+              className="grid h-9 w-9 place-items-center rounded-full border border-line text-fg transition-colors hover:border-green-600 hover:text-green-700 sm:h-10 sm:w-10"
             >
               {mode === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
             <button
               onClick={() => setCartOpen(true)}
-              className="relative inline-flex h-10 items-center gap-2 rounded-full bg-charcoal px-3.5 text-[0.82rem] font-semibold text-cream transition-colors hover:bg-ink-800"
+              data-cart-target className="relative inline-flex h-9 items-center gap-1.5 rounded-full bg-charcoal px-2.5 text-[0.82rem] font-semibold text-cream transition-colors hover:bg-ink-800 sm:h-10 sm:gap-2 sm:px-3.5"
             >
               <ShoppingBag className="h-4 w-4" />
               <span className="hidden sm:inline">السلة</span>
@@ -113,13 +136,13 @@ export function Header() {
             <button
               onClick={() => setMobileMenuOpen(true)}
               aria-label="القائمة"
-              className="grid h-10 w-10 place-items-center rounded-full border border-line text-fg lg:hidden"
+              className="grid h-9 w-9 place-items-center rounded-full border border-line text-fg sm:h-10 sm:w-10 lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
           </div>
         </div>
-        <div className="hidden border-t border-line/70 bg-surface/60 md:block">
+        <div className="hidden border-t border-line/70 bg-surface/60 sm:block">
           <div className="container-page flex items-center justify-center gap-2 py-1.5 text-[0.7rem] text-fg-muted">
             <span className="h-1 w-1 rounded-full bg-green-500" />
             {settings?.deliveryNote ?? 'توصيل لكل المحافظات — رسوم ثابتة ٧٥ جنيهًا، ومجانية للطلبات فوق ٦٠٠ جنيه.'}

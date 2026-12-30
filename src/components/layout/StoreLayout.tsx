@@ -3,6 +3,8 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import { CartDrawer } from './CartDrawer'
+import { FloatingWhatsapp } from './FloatingWhatsapp'
+import { FlyToCart } from './FlyToCart'
 
 export function StoreLayout() {
   const { pathname } = useLocation()
@@ -18,6 +20,8 @@ export function StoreLayout() {
       </main>
       <Footer />
       <CartDrawer />
+      <FloatingWhatsapp />
+      <FlyToCart />
     </div>
   )
 }
