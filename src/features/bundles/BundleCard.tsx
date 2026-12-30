@@ -9,8 +9,8 @@ import { bundleContents, bundleOriginalTotal } from './lib'
 const BUNDLE_FALLBACK_PHOTOS = [
   '/products/instagram/DhVW5xlPhDP.jpg',
   '/products/instagram/DgPi5HmgMxg.jpg',
-  '/products/instagram/DhSZVBKh2f8.jpg',
-  '/products/instagram/DhSZhwtPxtn.jpg',
+  '/products/instagram/DhVW_kohnoi.jpg',
+  '/products/instagram/DhaPqM2vDDk.jpg',
 ]
 
 function fallbackPhoto(id: string) {
