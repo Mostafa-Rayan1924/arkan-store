@@ -48,7 +48,9 @@ export function ProductImage({
 }) {
   const [failed, setFailed] = useState(false)
   const tone = need && tones[need] ? need : 'default'
-  const resolved = src || categoryPhotos[tone] || categoryPhotos.default
+  // صور التغليف (كراتين) ما تظهرش كصورة منتج
+  const usable = src && !src.includes('DhakTQ5tDuB') ? src : undefined
+  const resolved = usable || categoryPhotos[tone] || categoryPhotos.default
   const showPlaceholder = failed || !resolved
 
   return (

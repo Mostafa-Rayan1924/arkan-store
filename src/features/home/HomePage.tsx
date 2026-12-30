@@ -73,8 +73,8 @@ export function HomePage() {
       'cat-blends': '/products/instagram/DhSZhwtPxtn.jpg',
     }
     return (
-      all.find((product) => product.categoryId === categoryId && product.images[0])?.images[0] ??
-      preferred[categoryId]
+      preferred[categoryId] ??
+      all.find((product) => product.categoryId === categoryId && product.images[0])?.images[0]
     )
   }
   const heroRef = useRef<HTMLDivElement>(null)
