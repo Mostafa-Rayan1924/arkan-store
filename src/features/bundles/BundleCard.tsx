@@ -17,7 +17,11 @@ export function BundleCard({ bundle, products }: { bundle: Bundle; products: Pro
       className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-soft"
     >
       <div className="relative">
-        <ProductImage src={bundle.image} alt={bundle.name} className="aspect-[4/3] w-full" />
+        <ProductImage
+          src={bundle.image || contents[0]?.product.images[0]}
+          alt={bundle.name}
+          className="aspect-[4/3] w-full"
+        />
         <div className="absolute inset-x-3 top-3 flex justify-between">
           <Badge tone="gold">
             <Gift className="h-3 w-3" /> باقة

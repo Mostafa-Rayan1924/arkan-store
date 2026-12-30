@@ -62,8 +62,21 @@ export function HomePage() {
   const whatsappLink = settings
     ? buildWhatsappLink(settings.whatsappNumber, 'مرحبًا أركان، عايزة أستفسر عن المنتجات.')
     : null
-  const categoryImage = (categoryId: string) =>
-    all.find((product) => product.categoryId === categoryId && product.images[0])?.images[0] ?? all[0]?.images[0]
+  // صورة لكل قسم من صور العميل الحقيقية (ويُسمح بتكرار الشكل بين قسمين)
+  const categoryImage = (categoryId: string) => {
+    const preferred: Record<string, string> = {
+      'cat-skin': '/products/instagram/DhaPninBpIF.jpg',
+      'cat-hair': '/products/instagram/DhVW_kohnoi.jpg',
+      'cat-body': '/products/instagram/DhaPqM2vDDk.jpg',
+      'cat-bath': '/products/instagram/DhakTQ5tDuB.jpg',
+      'cat-oils': '/products/instagram/DhaPqM2vDDk.jpg',
+      'cat-blends': '/products/instagram/DhakTQ5tDuB.jpg',
+    }
+    return (
+      all.find((product) => product.categoryId === categoryId && product.images[0])?.images[0] ??
+      preferred[categoryId]
+    )
+  }
   const heroRef = useRef<HTMLDivElement>(null)
   const heroScroll = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
   const heroParallax = useTransform(heroScroll.scrollYProgress, [0, 1], [0, -36])
