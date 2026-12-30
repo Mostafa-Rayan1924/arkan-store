@@ -103,7 +103,7 @@ export function ProductsAdminPage() {
                     <td className="p-3 text-fg-muted">{categoryName(product.categoryId)}</td>
                     <td className="num p-3 text-fg-muted">
                       {isPriceOnRequest(product)
-                        ? 'عند التأكيد'
+                        ? 'عند التواصل'
                         : range.min === range.max
                           ? formatPrice(range.min)
                           : `${formatPrice(range.min)} - ${formatPrice(range.max)}`}

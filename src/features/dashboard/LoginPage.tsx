@@ -27,7 +27,7 @@ export function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-cream dark:bg-surface-2 px-4 py-10">
       <div className="w-full max-w-md rounded-[2rem] border border-line bg-surface p-7 shadow-soft">
         <div className="mb-6 text-center">
-          <img src="/logo.jpg" alt="أركان" className="mx-auto h-16 w-16 rounded-full object-cover ring-1 ring-gold-500/40" />
+          <img src="/logo-mark.png" alt="أركان" className="mx-auto h-16 w-16 rounded-xl object-contain" />
           <h1 className="mt-3 text-xl font-bold text-fg">لوحة تحكم أركان</h1>
           <p className="mt-1 text-xs text-fg-soft">دخول تجريبي للمرحلة الحالية (بدون مصادقة حقيقية)</p>
         </div>

@@ -11,9 +11,9 @@ export function Footer() {
         <div className="space-y-4 md:col-span-2">
           <div className="flex items-center gap-3">
             <img
-              src={settings?.logoUrl ?? '/logo.jpg'}
+              src={'/logo-mark.png'}
               alt={settings?.storeName ?? 'أركان'}
-              className="h-12 w-12 rounded-full object-cover ring-1 ring-gold-500/40"
+              className="h-12 w-12 rounded-xl object-contain"
             />
             <div>
               <p className="font-display text-lg font-bold text-cream">{settings?.storeName ?? 'أركان'}</p>

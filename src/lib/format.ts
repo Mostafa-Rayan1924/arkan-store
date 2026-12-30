@@ -1,11 +1,11 @@
-const egp = new Intl.NumberFormat('ar-EG-u-nu-latn', {
+const egp = new Intl.NumberFormat('ar-EG', {
   style: 'currency',
   currency: 'EGP',
   maximumFractionDigits: 0,
   minimumFractionDigits: 0,
 })
 
-const plain = new Intl.NumberFormat('ar-EG-u-nu-latn', { maximumFractionDigits: 0 })
+const plain = new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 0 })
 
 export function formatPrice(value: number): string {
   return egp.format(Math.round(value))
@@ -15,13 +15,13 @@ export function formatNumber(value: number): string {
   return plain.format(value)
 }
 
-const dateFmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+const dateFmt = new Intl.DateTimeFormat('ar-EG', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
 })
 
-const dateTimeFmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+const dateTimeFmt = new Intl.DateTimeFormat('ar-EG', {
   day: 'numeric',
   month: 'short',
   year: 'numeric',

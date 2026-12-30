@@ -164,7 +164,7 @@ export function ProductDetailsPage() {
 
           <div className="flex flex-wrap items-center gap-3">
             {onRequest ? (
-              <span className="text-lg font-semibold text-fg-muted">السعر عند التأكيد</span>
+              <span className="text-lg font-semibold text-fg-muted">السعر عند التواصل</span>
             ) : (
               <>
                 <span className="num text-2xl font-bold text-fg">{formatPrice(variant?.price ?? 0)}</span>

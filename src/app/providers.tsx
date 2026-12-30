@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
 import { useSettings } from '@/hooks/queries'
+import { useArabicDigits } from '@/lib/digits'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -31,6 +32,8 @@ function ThemeBridge() {
 }
 
 export function AppProviders({ children }: { children: ReactNode }) {
+  useArabicDigits()
+
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeBridge />

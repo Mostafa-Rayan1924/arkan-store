@@ -18,7 +18,6 @@ import {
 import { useState } from 'react'
 import { useAuthStore } from '@/stores/authStore'
 import { useThemeStore } from '@/stores/themeStore'
-import { useSettings } from '@/hooks/queries'
 import { cn } from '@/lib/cn'
 
 const links = [
@@ -36,7 +35,6 @@ const links = [
 export function DashboardLayout() {
   const user = useAuthStore((state) => state.user)
   const logout = useAuthStore((state) => state.logout)
-  const { data: settings } = useSettings()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const mode = useThemeStore((state) => state.mode)
@@ -70,7 +68,7 @@ export function DashboardLayout() {
     <div className="min-h-screen bg-bg">
       <aside className="fixed inset-y-0 right-0 z-30 hidden w-64 flex-col bg-ink-800 p-4 lg:flex">
         <div className="mb-6 flex items-center gap-2 px-2">
-          <img src={settings?.logoUrl ?? '/logo.jpg'} alt="أركان" className="h-10 w-10 rounded-full object-cover ring-1 ring-gold-500/40" />
+          <img src={'/logo-mark.png'} alt="أركان" className="h-10 w-10 rounded-lg object-contain" />
           <div>
             <p className="font-display text-sm font-bold text-cream">لوحة تحكم أركان</p>
             <p className="text-[0.6rem] text-cream/50">إدارة المتجر</p>

@@ -93,7 +93,7 @@ export function ProductCard({
         </h3>
         <div className="mt-auto flex items-end justify-between gap-2 pt-1">
           {onRequest ? (
-            <span className="text-[0.8rem] font-semibold text-fg-soft">السعر عند التأكيد</span>
+            <span className="text-[0.8rem] font-semibold text-fg-soft">السعر عند التواصل</span>
           ) : (
             <div className="flex flex-col">
               {hasRange ? <span className="text-[0.62rem] text-fg-soft">يبدأ من</span> : null}

@@ -192,7 +192,7 @@ export const seedProducts: Product[] = [
     name: 'مجموعة الحمام المغربي',
     slug: 'moroccan-bath-set',
     description: 'مجموعة الحمام المغربي كاملة. السعر لم يُعلن في منشور العميل، لذلك يظهر كغير متوفر حتى تأكيده.',
-    shortDescription: 'المجموعة الكاملة — السعر عند التأكيد',
+    shortDescription: 'المجموعة الكاملة — السعر عند التواصل',
     images: [ig('DhakTQ5tDuB')],
     categoryId: 'cat-bath',
     priceOf: () => ({ price: 0, available: false }),
