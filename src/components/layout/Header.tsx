@@ -48,15 +48,13 @@ export function Header() {
       <header className="sticky top-0 z-40 border-b border-line/80 bg-bg/85 backdrop-blur-xl">
         <div className="container-page flex h-16 items-center justify-between gap-3 md:h-[4.75rem]">
           <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={settings?.storeName ?? 'أركان'}>
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-surface shadow-card ring-1 ring-line md:h-12 md:w-12">
-              <img
-                src="/logo-mark.png"
-                alt={settings?.storeName ?? 'أركان'}
-                width={40}
-                height={40}
-                className="h-9 w-9 object-contain md:h-10 md:w-10"
-              />
-            </span>
+            <img
+              src="/logo-mark.png"
+              alt={settings?.storeName ?? 'أركان'}
+              width={48}
+              height={48}
+              className="h-11 w-11 object-contain drop-shadow-sm md:h-12 md:w-12"
+            />
             <span className="hidden flex-col leading-tight sm:flex">
               <span className="font-display text-[1.05rem] font-extrabold text-fg">{settings?.storeName ?? 'أركان'}</span>
               <span className="text-[0.58rem] tracking-[0.22em] text-gold-700 dark:text-gold-400">

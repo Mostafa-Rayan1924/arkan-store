@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { cn } from '@/lib/cn'
 import { motion } from 'framer-motion'
 import {
   ArrowLeft,
@@ -85,7 +86,7 @@ export function HomePage() {
               className="mt-5 text-balance font-display text-[2.15rem] font-extrabold leading-[1.18] text-fg sm:text-5xl lg:text-[3.4rem]"
             >
               {settings?.home.heroTitle ?? 'طبيعي، عضوي، نقي'}
-              <span className="mt-2 block bg-gradient-to-l from-green-700 via-green-600 to-gold-600 bg-clip-text text-[1.55rem] font-bold text-transparent sm:text-3xl lg:text-4xl">
+              <span className="mt-2 block bg-gradient-to-l from-green-700 via-green-600 to-gold-600 bg-clip-text text-[1.55rem] dark:from-green-300 dark:via-green-400 dark:to-gold-300 font-bold text-transparent sm:text-3xl lg:text-4xl">
                 عناية من قلب الطبيعة
               </span>
             </motion.h1>
@@ -154,54 +155,53 @@ export function HomePage() {
             </motion.dl>
           </div>
 
-          {/* composed visual */}
+          {/* composed visual: real client photos on a calm stage */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto w-full max-w-md lg:max-w-none"
+            className="relative mx-auto w-full max-w-lg lg:max-w-none"
           >
-            <div className="relative overflow-hidden rounded-[2.4rem] border border-line bg-surface p-3 shadow-lift">
-              <div className="relative overflow-hidden rounded-[2rem] bg-cream dark:bg-surface-2">
-                {heroProduct?.images[0] ? (
-                  <img
-                    src={heroProduct.images[0]}
-                    alt={heroProduct.name}
-                    className="h-[19rem] w-full object-contain object-center sm:h-[22rem] lg:h-[24rem]"
-                  />
-                ) : (
-                  <div className="h-[19rem] w-full" />
-                )}
-                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl bg-surface/92 px-3 py-2 backdrop-blur">
-                  <div className="min-w-0">
-                    <p className="truncate text-[0.72rem] font-bold text-fg">{heroProduct?.name ?? 'منتجات أركان'}</p>
-                    <p className="num text-[0.68rem] text-fg-muted">
-                      {heroProduct ? `من ${formatPrice(bestPrice(heroProduct))}` : ''}
-                    </p>
+            <div className="grid grid-cols-2 gap-3">
+              {[heroProduct, secondProduct].filter(Boolean).map((product, index) => (
+                <div
+                  key={product!.id}
+                  className={cn(
+                    'group overflow-hidden rounded-[1.6rem] border border-line bg-surface p-2 shadow-soft transition-transform hover:-translate-y-1',
+                    index === 1 ? 'mt-8' : '',
+                  )}
+                >
+                  <div className="relative overflow-hidden rounded-[1.2rem] bg-cream dark:bg-surface-2">
+                    <img
+                      src={product!.images[0]}
+                      alt={product!.name}
+                      className="h-40 w-full object-contain object-center sm:h-48 lg:h-56"
+                    />
+                    {index === 0 ? (
+                      <span className="absolute right-2 top-2 rounded-full bg-charcoal/90 px-2.5 py-1 text-[0.6rem] font-bold text-cream">
+                        الأكثر مبيعًا
+                      </span>
+                    ) : null}
                   </div>
-                  <span className="shrink-0 rounded-full bg-gold-500/15 px-2.5 py-1 text-[0.62rem] font-bold text-gold-700 dark:text-gold-300">
-                    الأكثر مبيعًا
-                  </span>
+                  <div className="px-2 pb-1 pt-2.5">
+                    <p className="line-clamp-1 text-[0.74rem] font-bold text-fg">{product!.name}</p>
+                    <p className="num mt-0.5 text-[0.7rem] text-fg-muted">من {formatPrice(bestPrice(product!))}</p>
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
 
-            {secondProduct?.images[0] ? (
-              <div className="absolute -bottom-6 right-2 hidden w-32 overflow-hidden rounded-3xl border border-line bg-surface p-2 shadow-lift sm:block lg:-right-6 lg:w-40">
-                <img
-                  src={secondProduct.images[0]}
-                  alt={secondProduct.name}
-                  className="h-28 w-full rounded-2xl object-cover lg:h-32"
-                />
-              </div>
-            ) : null}
-
-            <div className="absolute -top-4 left-0 flex items-center gap-2 rounded-2xl border border-line bg-surface px-3 py-2 shadow-lift lg:-left-6">
+            <div className="absolute -top-4 left-0 flex items-center gap-2 rounded-2xl border border-line bg-surface px-3 py-2 shadow-lift lg:-left-5">
               <Star className="h-4 w-4 fill-gold-500 text-gold-500" />
               <div className="leading-tight">
                 <p className="num text-xs font-extrabold text-fg">{ratingAverage} / 5</p>
-                <p className="text-[0.6rem] text-fg-muted">{reviewTotal}+ تقييم</p>
+                <p className="num text-[0.6rem] text-fg-muted">{reviewTotal}+ تقييم</p>
               </div>
+            </div>
+
+            <div className="absolute -bottom-3 right-2 hidden items-center gap-2 rounded-2xl border border-line bg-surface px-3 py-2 shadow-lift sm:flex">
+              <BadgeCheck className="h-4 w-4 text-green-600" />
+              <p className="text-[0.66rem] font-semibold text-fg">منتجات أصلية من أركان</p>
             </div>
           </motion.div>
         </div>
