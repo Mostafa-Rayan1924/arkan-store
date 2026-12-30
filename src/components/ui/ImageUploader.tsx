@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { GripVertical, ImagePlus, Link2, Loader2, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, GripVertical, ImagePlus, Link2, Loader2, X } from 'lucide-react'
 import { imageStorage } from '@/lib/imageStorage'
 
 type Props = {
@@ -104,6 +104,26 @@ export function ImageUploader({ images, onChange, max = 5, label = 'صور ال�
               <span className="absolute right-1 top-1 rounded-md bg-white/85 p-0.5 text-fg-soft" title="اسحب للترتيب">
                 <GripVertical className="h-3.5 w-3.5" />
               </span>
+              <div className="absolute inset-x-1 bottom-6 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => move(index, index + 1)}
+                  disabled={index === images.length - 1}
+                  title="أخّري الصورة"
+                  className="grid h-6 w-6 place-items-center rounded-full bg-white/90 text-fg shadow-sm disabled:opacity-30"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => move(index, index - 1)}
+                  disabled={index === 0}
+                  title="قدّمي الصورة"
+                  className="grid h-6 w-6 place-items-center rounded-full bg-white/90 text-fg shadow-sm disabled:opacity-30"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
           ))}
 
