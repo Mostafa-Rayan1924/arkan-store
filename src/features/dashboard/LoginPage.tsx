@@ -45,8 +45,10 @@ export function LoginPage() {
         </form>
         <div className="mt-5 rounded-2xl bg-cream dark:bg-surface-2 p-3 text-[0.7rem] leading-6 text-fg-muted">
           <p className="font-semibold text-fg">بيانات الدخول التجريبية</p>
+          <div data-latin-digits>
           <p className="num">البريد: {DEMO_CREDENTIALS.email}</p>
           <p className="num">كلمة المرور: {DEMO_CREDENTIALS.password}</p>
+          </div>
         </div>
         <Link to="/" className="mt-4 block text-center text-xs text-green-700 hover:underline">
           الرجوع للمتجر
