@@ -238,21 +238,21 @@ export function HomePage() {
       </section>
 
       {/* --------------------------- delivery strip --------------------------- */}
-      <section className="container-page hidden sm:block md:-mt-8">
-        <div className="grid gap-2 rounded-[1.6rem] border border-line bg-surface p-3 shadow-soft sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="مزايا المتجر" className="mt-6 border-y border-line bg-surface py-4 sm:mt-8 sm:py-5">
+        <div className="container-page grid grid-cols-2 gap-x-4 gap-y-4 sm:gap-x-6 lg:grid-cols-4">
           {[
             { icon: Truck, title: 'توصيل لكل المحافظات', body: 'رسوم ثابتة ٧٥ جنيهًا على كل الطلبات.' },
             { icon: PackageCheck, title: 'مجاني فوق ٦٠٠ جنيه', body: 'التوصيل بيبقى مجاني لما الطلب يوصل ٦٠٠ جنيه.' },
             { icon: MessageCircle, title: 'التأكيد على واتساب', body: 'طلبك يوصل لفريق أركان برسالة منظمة.' },
             { icon: ShieldCheck, title: 'منتجات أصلية', body: 'من اختيار أركان ومصادرها الموثقة.' },
           ].map((item) => (
-            <div key={item.title} className="flex items-start gap-3 rounded-2xl px-3 py-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300">
-                <item.icon className="h-5 w-5" />
+            <div key={item.title} className="flex items-start gap-2.5">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300">
+                <item.icon className="h-[1.15rem] w-[1.15rem]" />
               </span>
               <div className="min-w-0">
-                <p className="text-[0.82rem] font-bold text-fg">{item.title}</p>
-                <p className="mt-0.5 text-[0.7rem] leading-5 text-fg-muted">{item.body}</p>
+                <p className="text-[0.8rem] font-bold text-fg">{item.title}</p>
+                <p className="mt-0.5 text-[0.68rem] leading-5 text-fg-muted">{item.body}</p>
               </div>
             </div>
           ))}
