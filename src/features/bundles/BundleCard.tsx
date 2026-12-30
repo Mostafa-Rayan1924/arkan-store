@@ -18,7 +18,7 @@ export function BundleCard({ bundle, products }: { bundle: Bundle; products: Pro
     >
       <div className="relative">
         <ProductImage
-          src={bundle.image || contents[0]?.product.images[0]}
+          src={bundle.image || contents.find((entry) => entry.product.images[0])?.product.images[0]}
           alt={bundle.name}
           className="aspect-[4/3] w-full"
         />
