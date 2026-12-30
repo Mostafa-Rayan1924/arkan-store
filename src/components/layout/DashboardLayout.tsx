@@ -1,6 +1,8 @@
 import { NavLink, Outlet, Navigate, useNavigate } from 'react-router-dom'
 import {
   BarChart3,
+  Moon,
+  Sun,
   Boxes,
   FolderTree,
   Gift,
@@ -15,6 +17,7 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import { useAuthStore } from '@/stores/authStore'
+import { useThemeStore } from '@/stores/themeStore'
 import { useSettings } from '@/hooks/queries'
 import { cn } from '@/lib/cn'
 
@@ -36,6 +39,8 @@ export function DashboardLayout() {
   const { data: settings } = useSettings()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
+  const mode = useThemeStore((state) => state.mode)
+  const toggleTheme = useThemeStore((state) => state.toggle)
 
   if (!user) return <Navigate to="/dashboard/login" replace />
 
@@ -94,7 +99,16 @@ export function DashboardLayout() {
             <Menu className="h-5 w-5" />
           </button>
           <p className="text-sm font-semibold text-fg">مرحبًا، {user.name}</p>
-          <span className="rounded-full bg-cream dark:bg-surface-2 px-3 py-1 text-[0.65rem] text-fg-muted">بيانات تجريبية</span>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={toggleTheme}
+              aria-label="تبديل الوضع"
+              className="grid h-9 w-9 place-items-center rounded-full border border-line text-fg transition-colors hover:border-green-600 hover:text-green-700"
+            >
+              {mode === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+            <span className="rounded-full bg-cream px-3 py-1 text-[0.65rem] text-fg-muted dark:bg-surface-2">بيانات تجريبية</span>
+          </div>
         </header>
 
         {open ? (

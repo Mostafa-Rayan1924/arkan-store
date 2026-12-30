@@ -71,6 +71,7 @@ export function ProductsAdminPage() {
               <th className="p-3 font-medium">القسم</th>
               <th className="p-3 font-medium">السعر</th>
               <th className="p-3 font-medium">الاختيارات</th>
+              <th className="p-3 font-medium">التقييم</th>
               <th className="p-3 font-medium">المصدر</th>
               <th className="p-3 font-medium">الحالة</th>
               <th className="p-3 font-medium">إجراءات</th>
@@ -79,11 +80,11 @@ export function ProductsAdminPage() {
           <tbody className="divide-y divide-line">
             {isLoading ? (
               <tr>
-                <td colSpan={7} className="p-6 text-center text-fg-soft">جاري التحميل...</td>
+                <td colSpan={8} className="p-6 text-center text-fg-soft">جاري التحميل...</td>
               </tr>
             ) : products.length === 0 ? (
               <tr>
-                <td colSpan={7} className="p-6 text-center text-fg-soft">مفيش منتجات مطابقة</td>
+                <td colSpan={8} className="p-6 text-center text-fg-soft">مفيش منتجات مطابقة</td>
               </tr>
             ) : (
               products.map((product) => {
@@ -111,6 +112,13 @@ export function ProductsAdminPage() {
                       {product.optionGroups.length > 0
                         ? product.optionGroups.map((group) => group.name).join(' / ')
                         : 'بدون'}
+                    </td>
+                    <td className="p-3">
+                      <div className="flex items-center gap-1 text-[0.7rem] text-fg-muted">
+                        <Star className="h-3 w-3 fill-gold-500 text-gold-500" />
+                        <span className="num">{product.rating.toFixed(1)}</span>
+                        <span className="text-fg-soft">({product.reviewCount})</span>
+                      </div>
                     </td>
                     <td className="p-3">
                       <Badge tone={product.dataSource === 'instagram' ? 'green' : 'muted'}>

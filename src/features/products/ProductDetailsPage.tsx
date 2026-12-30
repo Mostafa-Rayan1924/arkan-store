@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Check, ChevronLeft, Info, MessageCircle, ShoppingBag, Truck } from 'lucide-react'
+import { BadgeCheck, Check, ChevronLeft, Info, MessageCircle, ShoppingBag, Truck } from 'lucide-react'
 import { toast } from 'sonner'
 import { useCategories, useProductBySlug, useProducts, useSettings } from '@/hooks/queries'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
@@ -13,7 +13,7 @@ import { ProductImage } from '@/components/ui/ProductImage'
 import { ProductCard } from './ProductCard'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { formatPrice } from '@/lib/format'
+import { formatDate, formatPrice } from '@/lib/format'
 import { buildWhatsappLink } from '@/lib/whatsapp'
 import {
   defaultSelection,
@@ -24,6 +24,7 @@ import {
   optionStates,
 } from './lib'
 import { cn } from '@/lib/cn'
+import { Rating } from '@/components/ui/Rating'
 
 export function ProductDetailsPage() {
   const { slug = '' } = useParams()
@@ -128,6 +129,8 @@ export function ProductDetailsPage() {
           <ProductImage
             src={product.images[activeImage] ?? product.images[0]}
             alt={product.name}
+            need={product.needs[0]}
+            label={categoryName}
             className="aspect-square w-full rounded-[2rem] border border-line"
           />
           {product.images.length > 1 ? (
@@ -152,6 +155,10 @@ export function ProductDetailsPage() {
           <div className="space-y-2">
             {categoryName ? <p className="text-xs font-semibold tracking-wide text-gold-700">{categoryName}</p> : null}
             <h1 className="text-2xl font-bold leading-9 text-fg sm:text-3xl">{product.name}</h1>
+            <div className="flex flex-wrap items-center gap-3">
+              {product.rating > 0 ? <Rating value={product.rating} count={product.reviewCount} size="md" /> : null}
+              <span className="text-[0.7rem] text-fg-soft">{product.reviewCount} تقييم</span>
+            </div>
             <p className="text-sm leading-7 text-fg-muted">{product.shortDescription}</p>
           </div>
 
@@ -233,7 +240,8 @@ export function ProductDetailsPage() {
 
           <div className="grid gap-2 rounded-2xl border border-line bg-surface p-4 text-xs text-fg-muted sm:grid-cols-2">
             <p className="flex items-center gap-2">
-              <Truck className="h-4 w-4 text-green-600" /> توصيل {formatPrice(settings?.delivery.fee ?? 75)} لكل المحافظات
+              <Truck className="h-4 w-4 text-green-600" />
+              {settings?.deliveryNote ?? `توصيل لكل المحافظات — رسوم ثابتة ${formatPrice(75)}`}
             </p>
             <p className="flex items-center gap-2">
               <Info className="h-4 w-4 text-green-600" /> الطلب يُؤكد على واتساب
@@ -256,6 +264,41 @@ export function ProductDetailsPage() {
           ) : null}
         </div>
       </div>
+
+      {product.reviews.length > 0 ? (
+        <section className="mt-14 rounded-[1.8rem] border border-line bg-surface p-5 sm:p-7">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-xl font-extrabold text-fg">تقييمات المنتج</h2>
+              <p className="mt-1 text-[0.72rem] text-fg-soft">تقييمات توضيحية للمرحلة التجريبية.</p>
+            </div>
+            <div className="flex items-center gap-3 rounded-2xl bg-cream px-4 py-2 dark:bg-surface-2">
+              <span className="num font-display text-2xl font-extrabold text-fg">{product.rating.toFixed(1)}</span>
+              <div>
+                <Rating value={product.rating} showValue={false} />
+                <p className="num text-[0.66rem] text-fg-muted">{product.reviewCount} تقييم</p>
+              </div>
+            </div>
+          </div>
+          <ul className="mt-5 divide-y divide-line">
+            {product.reviews.map((review) => (
+              <li key={review.id} className="flex flex-col gap-1.5 py-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Rating value={review.rating} showValue={false} />
+                  <span className="text-[0.8rem] font-bold text-fg">{review.author}</span>
+                  {review.verified ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-[0.62rem] font-semibold text-green-800 dark:bg-green-900/40 dark:text-green-200">
+                      <BadgeCheck className="h-3 w-3" /> شراء موثّق
+                    </span>
+                  ) : null}
+                  <span className="num text-[0.66rem] text-fg-soft">{formatDate(review.date)}</span>
+                </div>
+                <p className="text-[0.82rem] leading-7 text-fg-muted">{review.body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {related.filter((item) => item.id !== product.id).length > 0 ? (
         <section className="mt-14">

@@ -48,6 +48,9 @@ export function SettingsAdminPage() {
           <Field label="نص الشريط العلوي">
             <Input value={draft.announcement} onChange={(event) => setDraft({ ...draft, announcement: event.target.value })} />
           </Field>
+          <Field label="سطر التوصيل الظاهر في الموقع" hint="يظهر في الهيدر والرئيسية وصفحة المنتج">
+            <Textarea value={draft.deliveryNote} onChange={(event) => setDraft({ ...draft, deliveryNote: event.target.value })} />
+          </Field>
           <label className="flex items-center gap-2 text-sm text-fg-muted">
             <input
               type="checkbox"
@@ -58,9 +61,12 @@ export function SettingsAdminPage() {
           </label>
         </section>
 
-        <section className="space-y-3 rounded-[1.5rem] border border-line bg-surface p-4">
-          <h2 className="text-sm font-semibold text-fg">التواصل</h2>
-          <Field label="رقم واتساب" hint="مثال: 01156581025 أو 201156581025">
+        <section className="space-y-3 rounded-[1.5rem] border border-green-500/30 bg-surface p-4">
+          <div className="rounded-2xl bg-green-100 px-4 py-3 text-[0.72rem] leading-6 text-green-900 dark:bg-green-900/30 dark:text-green-100">
+            <p className="font-bold">رقم استقبال الطلبات</p>
+            <p>الطلبات بتوصل على الرقم ده عبر واتساب. غيّره من هنا بس — الموقع كله بيقرأ من نفس المكان.</p>
+          </div>
+          <Field label="رقم واتساب الطلبات" hint="اكتبه بصيغة دولية: 201156581025 (أو 01156581025)">
             <Input value={draft.whatsappNumber} onChange={(event) => setDraft({ ...draft, whatsappNumber: event.target.value })} dir="ltr" />
           </Field>
           <Field label="رقم التواصل">
